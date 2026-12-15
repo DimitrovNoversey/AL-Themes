@@ -1007,7 +1007,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 :is(.activity-feed-wrap, .reply-wrap) .activity-edit :is(.activity-entry.preview, .reply.preview).preview {
     position: relative;
     margin: 0 !important;
-    padding: 28px 14px 12px !important;
+    padding: 32px 14px 12px !important;
     font-size: 1.4rem;
     background: rgba(var(--surface-sunk)) !important;
     border: 0 !important;

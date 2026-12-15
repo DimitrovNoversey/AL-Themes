@@ -482,7 +482,35 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
     border-bottom: 1px solid var(--line);
 }
 
-.favourites > .favourites:not(.preview) > .section-header::before { font-size: 1.5rem; }
+.favourites > .favourites:not(.preview) > .section-header {
+    display: flex;
+    align-items: center !important;
+    min-height: 30px;
+}
+
+.favourites > .favourites:not(.preview) > .section-header::before { font-size: 1.5rem; line-height: 1; }
+
+/* reorder / save / cancel buttons in the header */
+.favourites > .favourites > .section-header .actions { display: flex; gap: 8px; margin-left: auto; }
+
+.favourites > .favourites > .section-header .actions > div {
+    margin: 0 !important;
+    padding: 6px 14px !important;
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: rgb(var(--text-2)) !important;
+    background: rgba(var(--surface-sunk)) !important;
+    border: 1px solid var(--line);
+    border-radius: var(--border-radius) !important;
+    transition: color var(--t-fast), background var(--t-fast), border-color var(--t-fast);
+}
+
+.favourites > .favourites > .section-header .actions > div:hover {
+    color: rgb(var(--text-1)) !important;
+    background: rgba(var(--accent), 0.14) !important;
+    border-color: var(--line-strong);
+}
 
 .favourites > .favourites:not(.preview) > .favourites-wrap {
     display: grid !important;

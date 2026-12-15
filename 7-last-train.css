@@ -103,13 +103,13 @@
     --social-cols: 9;                  /* avatars per row on the social tab */
     --review-cols: 3;                  /* review cards per row on the reviews tab */
 
-    /* stats tab pie charts, largest slice first */
+    /* stats tab pie charts, largest slice first: sage tones, light to dark */
     --chart-1: rgb(var(--accent));
-    --chart-2: color-mix(in srgb, rgb(var(--accent)) 62%, rgb(16, 18, 17));
-    --chart-3: color-mix(in srgb, rgb(var(--accent)) 38%, rgb(16, 18, 17));
-    --chart-4: rgb(196, 170, 140);
-    --chart-5: rgb(150, 160, 190);
-    --chart-6: rgb(190, 140, 150);
+    --chart-2: color-mix(in srgb, rgb(var(--accent)) 78%, rgb(16, 18, 17));
+    --chart-3: color-mix(in srgb, rgb(var(--accent)) 60%, rgb(16, 18, 17));
+    --chart-4: color-mix(in srgb, rgb(var(--accent)) 45%, rgb(16, 18, 17));
+    --chart-5: color-mix(in srgb, rgb(var(--accent)) 33%, rgb(16, 18, 17));
+    --chart-6: color-mix(in srgb, rgb(var(--accent)) 24%, rgb(16, 18, 17));
     --pop-scale: 1.12;
     --pop-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
     --row-hover-bg: color-mix(in srgb, rgb(var(--accent)) 45%, rgb(16, 18, 17));   /* list rows on hover: solid; raise 45% for lighter */

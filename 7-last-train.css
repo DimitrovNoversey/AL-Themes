@@ -111,7 +111,7 @@
     --chart-5: color-mix(in srgb, rgb(var(--accent)) 33%, rgb(16, 18, 17));
     --chart-6: color-mix(in srgb, rgb(var(--accent)) 24%, rgb(16, 18, 17));
     --chart-guides: repeating-linear-gradient(180deg, rgba(var(--accent), 0.07) 0 1px, transparent 1px 35px);
-    --chart-top: 21px;                 /* room above the charts: with the heading's 14px gap, the heading line sits one guide step (35px) above the first guide */
+    --chart-top: 31px;                 /* room above the charts (for the top numbers): with the heading's 4px gap, the heading line sits one guide step (35px) above the first guide */
     --bar-gap: 34px;                   /* space between bars in the stats bar charts */
     --pop-scale: 1.12;
     --pop-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
@@ -1575,6 +1575,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     border: 0 !important;
 }
 .stats .stats-wrap section :is(.bar-chart-wrap, .line-chart-wrap) { padding-top: var(--chart-top) !important; }
+.stats .stats-wrap section .heading:has(+ :is(.bar-chart-wrap, .draggable)) { margin-bottom: 4px; }
 .stats-wrap section .draggable + .heading { margin-top: 26px; }
 
 /* bars: dim body, bright cap, hairline baseline */

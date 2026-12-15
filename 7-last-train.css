@@ -1007,7 +1007,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 :is(.activity-feed-wrap, .reply-wrap) .activity-edit :is(.activity-entry.preview, .reply.preview).preview {
     position: relative;
     margin: 0 !important;
-    padding: 32px 14px 12px !important;
+    padding: 34px 14px 12px !important;
     font-size: 1.4rem;
     background: rgba(var(--surface-sunk)) !important;
     border: 0 !important;
@@ -1018,11 +1018,12 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 :is(.activity-feed-wrap, .reply-wrap) .activity-edit :is(.activity-entry.preview, .reply.preview)::before {
     content: "preview";
     position: absolute;
-    top: 9px;
+    top: 8px;
     left: 14px;
-    font-size: 1.05rem;
+    font-size: 1.2rem;
     font-weight: 700;
-    letter-spacing: 0.08em;
+    line-height: 1.4;
+    letter-spacing: 0.02em;   /* wide tracking made the small label look flattened */
     color: rgb(var(--text-3));
 }
 

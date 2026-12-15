@@ -506,6 +506,7 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
 .tooltip:has(.circle) .title {
     padding: 0 0 0 12px !important;
     border-left: 1px solid var(--line);
+    border-radius: 0 !important;   /* keeps the divider straight */
     font-size: 1.3rem;
     font-weight: 700;
     color: rgb(var(--accent)) !important;

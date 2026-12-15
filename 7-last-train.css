@@ -86,6 +86,7 @@
     --page-width: 1140px;
     --left-col: 380px;
     --col-gap: 34px;
+    --stack-gap: 18px;                 /* space between the left column's sections */
     --border-radius: 12px;             /* also read by the border-radius import */
     --radius-sm: 8px;
     --fav-cols: 5;
@@ -386,7 +387,17 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
     grid-column-gap: var(--col-gap) !important;
 }
 
-/* left column keeps AniList's order: about -> history -> widgets -> favourites */
+/* left column keeps AniList's order: about -> history -> widgets -> favourites,
+   stacked with one even gap instead of AniList's mixed 25/30px margins */
+.overview > .section:first-child {
+    display: flex;
+    flex-direction: column;
+    gap: var(--stack-gap);
+}
+
+.overview > .section:first-child > * { margin: 0 !important; }
+.overview > .section:first-child > * > :last-child { margin-bottom: 0 !important; }
+.overview > .section:first-child > :not(:has(*)) { display: none; }   /* empty placeholders */
 
 .overview .section-header {
     font-weight: 700;
@@ -465,17 +476,40 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5) !important;
 }
 
-.tooltip:has(.circle) .title {
-    font-size: 1.4rem;
-    font-weight: 800;
+/* activity history: amount first and big, date behind a divider */
+.tooltip:has(.circle) {
+    display: flex !important;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px !important;
 }
 
 .tooltip .content:has(.circle) {
-    margin-top: 4px;
-    padding-top: 6px;
-    border-top: 1px solid var(--line);
-    color: rgb(var(--accent));
+    order: -1;
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    padding: 0 !important;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: rgb(var(--text-1));
+    white-space: nowrap;
+}
+
+.tooltip .content .circle {
+    width: 10px !important;
+    height: 10px !important;
+    margin: 0 !important;
+    border-radius: 50%;
+}
+
+.tooltip:has(.circle) .title {
+    padding: 0 0 0 12px !important;
+    border-left: 1px solid var(--line);
+    font-size: 1.3rem;
     font-weight: 700;
+    color: rgb(var(--accent)) !important;
+    white-space: nowrap;
 }
 
 .tooltip::after { display: none; }
@@ -509,7 +543,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 .overview .desktop:has(> .genre-overview)::before {
     order: 3;
     content: var(--label-discord);
-    margin: 25px 0 10px;
+    margin: var(--stack-gap) 0 10px;
     padding-left: 12px;
     font-size: 1.4rem;
     font-weight: 700;
@@ -520,7 +554,6 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     order: 4;
     content: "";
     min-height: var(--discord-h);
-    margin-bottom: 25px;
     border: 1px solid var(--line);
     border-radius: var(--border-radius);
     background: rgba(var(--surface-card)) var(--discord-widget) center / contain no-repeat;
@@ -533,7 +566,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 /*------------------------ ACTIVITY HISTORY ------------------------*/
 .activity-history {
     grid-gap: 4px 2px !important;
-    justify-content: center;
+    justify-content: space-between;   /* weeks spread edge to edge */
     padding: 12px !important;
 }
 .history-day:nth-of-type(-n + 21) { display: none; }
@@ -613,12 +646,26 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     margin-bottom: 10px !important;
 }
 
-.activity-entry .cover {
-    filter: brightness(80%);
-    transition: filter var(--t-fast);
+.activity-entry > .wrap {
+    transition: transform var(--t-fast) var(--ease), border-color var(--t-fast), box-shadow var(--t-fast), background var(--t-fast) !important;
 }
 
-.activity-entry .cover:hover { filter: brightness(100%); }
+.activity-entry > .wrap:hover {
+    transform: translateY(-2px);
+    background: color-mix(in srgb, rgb(var(--accent)) 10%, rgba(var(--surface-card))) !important;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+.activity-entry .cover {
+    filter: brightness(80%);
+    transition: filter var(--t-fast), transform var(--t-fast) var(--ease), box-shadow var(--t-fast);
+}
+
+.activity-entry > .wrap:hover .cover {
+    filter: brightness(100%);
+    transform: scale(1.06);
+    box-shadow: var(--pop-shadow);
+}
 .activity-replies { margin: 10px 10px 0; }
 .activity-replies > .reply { margin-bottom: 10px !important; }
 .activity-entry .time .action.active { color: rgb(var(--accent)); }

@@ -649,6 +649,9 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 .user.user-page-unscoped .progress .bar { background: rgb(var(--accent)) !important; }
 
 /*------------------------ ACTIVITY FEED ------------------------*/
+/* one full-width column; minmax(0) stops wide activities stretching past the panel edge */
+.activity-feed { grid-template-columns: minmax(0, 1fr) !important; }
+
 .activity-feed .activity-entry {
     grid-column: 1 / -1 !important;
     margin-bottom: 10px !important;
@@ -681,6 +684,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 /* filter pills + composer above them */
 .activity-feed-wrap {
     display: grid !important;
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
 }
 

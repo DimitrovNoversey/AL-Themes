@@ -50,7 +50,7 @@
     --spotify-h: 130px;
     --discord-widget: url("https://dimi-discord-widget.vercel.app/api/discord-widget");
     --discord-hover: url("https://files.catbox.moe/39gzfu.webp");
-    --discord-h: 144px;
+    --discord-h: 130px;
 
     /* Cursors (files live in /cursor of this repo) */
     --cursor-default: url("https://cdn.jsdelivr.net/gh/DimitrovNoversey/AL-Themes@main/cursor/dark/arrow.cur");

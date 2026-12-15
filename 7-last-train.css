@@ -815,8 +815,52 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 
 /* no cover scaling: it would grow past the dropdown bar on top of it */
 .activity-entry > .wrap:hover .cover { filter: brightness(100%); }
-.activity-replies { margin: 10px 10px 0; }
-.activity-replies > .reply { margin-bottom: 10px !important; }
+/* donator / private badges: hairline pills; custom donator colours still come through */
+.activity-entry .header .donator-badge {
+    align-self: center;
+    margin-left: 10px;
+    padding: 3px 9px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    background: rgba(var(--surface-sunk));
+    border: 1px solid var(--line);
+    border-radius: 999px;
+}
+
+.activity-entry .header .donator-badge.has-label { color: rgb(var(--text-3)); border-style: dashed; }
+.activity-entry .header .donator-badge svg { width: 11px; margin-right: 3px; }
+
+/* replies: a thread rail hanging off the activity, one dot per reply, no cards */
+.activity-replies { margin: 6px 0 0 26px !important; padding: 0 0 0 20px !important; border-left: 1px solid var(--line); }
+
+.activity-replies > .reply.reply {
+    position: relative;
+    margin: 0 !important;
+    padding: 14px 6px 14px 0 !important;
+    background: none !important;
+    border: 0 !important;
+    border-bottom: 1px solid rgba(var(--accent), 0.1) !important;
+    border-radius: 0 !important;
+}
+
+.activity-replies > .reply:last-of-type { border-bottom: 0 !important; }
+
+.activity-replies > .reply::before {
+    content: "";
+    position: absolute;
+    left: -24px;
+    top: 27px;   /* level with the avatar's middle */
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgb(var(--accent-dim));
+    box-shadow: 0 0 0 3px rgb(var(--surface-solid));
+    transition: background var(--t-fast), box-shadow var(--t-fast);
+}
+
+.activity-replies > .reply:hover::before { background: rgb(var(--accent)); box-shadow: 0 0 0 3px rgb(var(--surface-solid)), 0 0 8px rgb(var(--accent)); }
+.activity-replies .reply-markdown { padding-left: 40px; margin-top: 2px; }   /* lines up with the name */
+.activity-replies > .activity-edit { margin: 8px 0 4px !important; border: 1px solid var(--line); }
 .activity-entry .time .action.active { color: rgb(var(--accent)); }
 
 /* filter pills + composer above them */
@@ -866,6 +910,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     border-color: var(--line-strong);
 }
 
+/* composer (status and reply): toolbar row, textarea, labelled preview strip, actions */
 :is(.activity-feed-wrap, .reply-wrap) .activity-edit {
     margin: 0 !important;
     padding: 0 !important;
@@ -878,30 +923,33 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 
 :is(.activity-feed-wrap, .reply-wrap) .activity-edit > .markdown-editor {
     flex-wrap: wrap;
-    gap: 5px;
+    gap: 2px;
     margin: 0 !important;
-    padding: 14px 14px 10px !important;
+    padding: 8px 10px !important;
     background: none !important;
+    border-bottom: 1px solid var(--line);
 }
 
 :is(.activity-feed-wrap, .reply-wrap) .activity-edit > .markdown-editor > div {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 32px;
-    min-width: 32px;
-    height: 32px;
-    border-radius: 7px;
-    background: rgba(var(--surface-sunk)) !important;
-    transition: background var(--t-fast);
+    width: 28px;
+    min-width: 28px;
+    height: 28px;
+    color: rgb(var(--text-3));
+    background: none !important;
+    border-radius: 6px;
+    transition: color var(--t-fast), background var(--t-fast);
 }
 
-:is(.activity-feed-wrap, .reply-wrap) .activity-edit > .markdown-editor > div:hover { background: rgba(var(--accent), 0.12) !important; }
+:is(.activity-feed-wrap, .reply-wrap) .activity-edit > .markdown-editor > div:hover { color: rgb(var(--text-1)); background: rgba(var(--accent), 0.14) !important; }
+:is(.activity-feed-wrap, .reply-wrap) .activity-edit > .markdown-editor svg { width: 13px; height: 13px; }
 
 :is(.activity-feed-wrap, .reply-wrap) .activity-edit .el-textarea { margin: 0 !important; background: none !important; }
 
 :is(.activity-feed-wrap, .reply-wrap) .activity-edit .el-textarea__inner {
-    min-height: 50px !important;
+    min-height: 46px !important;
     max-height: 200px !important;
     padding: 12px 14px !important;
     font-size: 14px !important;
@@ -909,24 +957,52 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     color: rgb(var(--text-1)) !important;
     background: none !important;
     border-radius: 0 !important;
-    transition: background var(--t-fast);
 }
 
-:is(.activity-feed-wrap, .reply-wrap) .activity-edit .el-textarea__inner:is(:hover, :focus) { background: rgba(0, 0, 0, 0.33) !important; }
+:is(.activity-feed-wrap, .reply-wrap) .activity-edit .el-textarea__inner::placeholder { color: rgb(var(--text-3)); }
+
+/* preview: a strip under a dashed line instead of a card in a card; header dropped, it's you */
+:is(.activity-feed-wrap, .reply-wrap) .activity-edit :is(.activity-entry.preview, .reply.preview).preview {
+    position: relative;
+    margin: 0 !important;
+    padding: 28px 14px 12px !important;
+    font-size: 1.4rem;
+    background: rgba(var(--surface-sunk)) !important;
+    border: 0 !important;
+    border-top: 1px dashed var(--line) !important;
+    border-radius: 0 !important;
+}
+
+:is(.activity-feed-wrap, .reply-wrap) .activity-edit :is(.activity-entry.preview, .reply.preview)::before {
+    content: "preview";
+    position: absolute;
+    top: 9px;
+    left: 14px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: rgb(var(--text-3));
+}
+
+.activity-edit :is(.activity-entry.preview, .reply.preview) :is(.header, .time) { display: none !important; }
+.activity-edit .activity-entry.preview :is(.wrap, .text) { margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; transform: none !important; }
+.activity-edit .activity-entry.preview > .wrap::after { display: none !important; }
+.activity-edit .preview :is(.markdown, .reply-markdown) { margin: 0 !important; padding: 0 !important; }
+.activity-edit .preview .markdown > :first-child { margin-top: 0 !important; }
+.activity-edit .preview .markdown > :last-child { margin-bottom: 0 !important; }
 
 :is(.activity-feed-wrap, .reply-wrap) .activity-edit > .actions {
     display: flex;
     align-items: center;
     gap: 10px;
     margin: 0 !important;
-    padding: 14px !important;
+    padding: 10px 12px !important;
+    border-top: 1px solid var(--line);
 }
 
-.activity-edit > .actions .button.cancel { margin: 0 auto 0 0 !important; }
-:is(.activity-feed-wrap, .reply-wrap) .activity-edit .preview:not(:empty) { padding: 14px !important; background: rgba(var(--surface-sunk)) !important; }
-:is(.activity-feed-wrap, .reply-wrap) .activity-edit .preview:has(.activity-entry.preview) { padding: 0 !important; background: none !important; }
-:is(.activity-feed-wrap, .reply-wrap) .activity-edit .activity-entry.preview { margin: 0 !important; padding: 0 !important; background: none !important; }
-.reply.preview, .activity-edit .activity-entry.preview .wrap { margin: 10px !important; }
+:is(.activity-feed-wrap, .reply-wrap) .activity-edit > .actions .button { padding: 7px 18px !important; font-size: 1.2rem !important; }
+.activity-edit > .actions .button.cancel { margin: 0 auto 0 0 !important; background: none !important; border: 0 !important; color: rgb(var(--text-3)) !important; }
+.activity-edit > .actions .button.cancel:hover { color: rgb(var(--text-1)) !important; }
 
 .el-input.is-focus, .el-input__inner:focus, .el-textarea__inner:focus { box-shadow: none !important; }
 
@@ -976,7 +1052,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 }
 
 .activity-entry .text .avatar { width: 50px; height: 50px; background-position: top; }
-.reply .avatar { width: 40px; height: 40px; background-position: top; }
+.reply .avatar { width: 34px; height: 34px; border-radius: 50% !important; background-position: top; }
 
 /*------------------------ ANIME / MANGA LISTS ------------------------*/
 .list-head > div {

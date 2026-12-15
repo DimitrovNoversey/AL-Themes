@@ -328,7 +328,7 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
 
 .header-wrap > .nav-wrap {
     max-width: var(--page-width);
-    margin: 0 auto;
+    margin: 0 auto -1px;   /* overlap the panel by 1px so no sliver of background shows between them */
     background: rgba(var(--surface-bar)) !important;
     border: 1px solid var(--line-bar);
     border-bottom: 0;
@@ -373,10 +373,10 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
     content: "";
     position: absolute;
     left: 50%;
-    bottom: -2px;   /* centred on the 1px seam, drawn over it */
+    bottom: 0;   /* rests on the seam */
     width: 0;
-    height: 3px;
-    border-radius: 2px;
+    height: 2px;
+    border-radius: 2px 2px 0 0;
     background: rgb(var(--accent));
     transform: translateX(-50%);
     transition: width var(--t-fast) var(--ease);

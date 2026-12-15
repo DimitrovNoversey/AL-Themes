@@ -1563,7 +1563,8 @@ svg.pie-chart path { stroke: rgb(var(--surface-solid)); stroke-width: 1.5px; }
 .user-reviews .review-card:hover::after { box-shadow: inset 0 0 0 1px var(--line-strong); }
 
 .user-reviews .review-card .banner {
-    height: 150px !important;
+    height: auto !important;
+    aspect-ratio: 19 / 4;   /* AniList banners are 1900x400, so the whole image shows */
     border-radius: 0 !important;
     background-size: cover;
     background-position: center;

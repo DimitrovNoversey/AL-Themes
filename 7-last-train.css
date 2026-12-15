@@ -1466,6 +1466,7 @@ svg.pie-chart path { stroke: rgb(var(--surface-solid)); stroke-width: 1.5px; }
 .user-follow .follow-card .avatar {
     width: 100% !important;
     height: auto !important;
+    position: relative;
     aspect-ratio: 1;
     background-color: rgba(var(--surface-card));   /* transparent avatars get a backdrop that scales with them */
     border-radius: var(--radius-sm) !important;
@@ -1485,6 +1486,9 @@ svg.pie-chart path { stroke: rgb(var(--surface-solid)); stroke-width: 1.5px; }
 
 /* name sits on a fade at the bottom instead of darkening the whole picture */
 .user-follow .follow-card .name {
+    position: absolute;
+    inset: 0;
+    height: auto !important;   /* AniList's height: 100% came out taller than the square live, pushing the name below the clip */
     display: flex !important;
     align-items: flex-end;
     opacity: 1 !important;

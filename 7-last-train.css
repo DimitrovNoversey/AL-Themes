@@ -764,26 +764,31 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     margin-bottom: 10px !important;
 }
 
-.activity-entry > .wrap {
+.activity-entry > .wrap,
+.user-comments > .wrap > .comment-wrap {   /* forum comments on the social tab behave like activities */
+    position: relative;
     transition: transform var(--t-fast) var(--ease), border-color var(--t-fast), box-shadow var(--t-fast), background var(--t-fast) !important;
 }
 
 .activity-feed-wrap, .activity-feed { overflow: visible !important; }
 
-.activity-entry > .wrap:hover {
+.activity-entry > .wrap:hover,
+.user-comments > .wrap > .comment-wrap:hover {
     transform: translateY(-2px);
     background: color-mix(in srgb, rgb(var(--accent)) 10%, rgba(var(--surface-card))) !important;
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
 }
 
 /* the real border gets clipped on the right on the live page, so the ring below draws the outline instead */
-.activity-entry > .wrap.wrap {
+.activity-entry > .wrap.wrap,
+.user-comments > .wrap > .comment-wrap.comment-wrap {
     border-color: transparent !important;
     background-clip: padding-box !important;
 }
 
 /* outline ring drawn on top of the cover and dropdown bar, inside the edge so it can't get clipped */
-.activity-entry > .wrap::after {
+.activity-entry > .wrap::after,
+.user-comments > .wrap > .comment-wrap::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -794,6 +799,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     transition: box-shadow var(--t-fast);
 }
 
+.user-comments > .wrap > .comment-wrap:hover::after,
 .activity-entry > .wrap:hover::after { box-shadow: inset 0 0 0 1px var(--line-strong); }
 
 .activity-entry .cover {
@@ -1450,12 +1456,18 @@ svg.pie-chart path { stroke: rgb(var(--surface-solid)); stroke-width: 1.5px; }
     gap: 14px !important;
 }
 
-.user-follow .follow-card { width: auto !important; }
+.user-follow .follow-card.follow-card {
+    width: auto !important;
+    background: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
 
 .user-follow .follow-card .avatar {
     width: 100% !important;
     height: auto !important;
     aspect-ratio: 1;
+    background-color: rgba(var(--surface-card));   /* transparent avatars get a backdrop that scales with them */
     border-radius: var(--radius-sm) !important;
     filter: brightness(var(--fav-page-dim));
     outline: 1px solid transparent;
@@ -1473,7 +1485,10 @@ svg.pie-chart path { stroke: rgb(var(--surface-solid)); stroke-width: 1.5px; }
 
 /* name sits on a fade at the bottom instead of darkening the whole picture */
 .user-follow .follow-card .name {
+    display: flex !important;
     align-items: flex-end;
+    opacity: 1 !important;
+    color: rgb(var(--text-1)) !important;
     padding: 8px 6px !important;
     font-size: 1.2rem !important;
     line-height: 1.2;
@@ -1494,9 +1509,8 @@ svg.pie-chart path { stroke: rgb(var(--surface-solid)); stroke-width: 1.5px; }
 }
 
 .user-comments > .wrap > .title:hover { color: rgb(var(--accent)) !important; }
-.user-comments > .wrap > .comment-wrap { margin: 0 0 var(--stack-gap) !important; padding: 4px 6px !important; }
+.user-comments > .wrap > .comment-wrap { margin: 0 0 var(--stack-gap) !important; padding: 6px 8px !important; background: rgba(var(--surface-card)) !important; }
 .user-comments .comment-wrap .children:empty { display: none; }
-.user-comments .comment-wrap:hover { border-color: var(--line-strong) !important; }
 
 /* messages are activity entries; keep them in step with the feed */
 .user-messages .activity-entry { margin-bottom: var(--stack-gap) !important; }

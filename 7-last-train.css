@@ -1838,6 +1838,7 @@ svg.pie-chart path { stroke: rgb(var(--surface-solid)); stroke-width: 1.5px; }
 .el-dropdown-menu:not(.activity-feed-wrap .el-dropdown-menu),
 .el-dropdown-menu__item:not(.activity-feed-wrap .el-dropdown-menu__item),
 .el-message-box,
+.el-dialog,   /* list editor etc.: AniList paints it with the see-through card colour */
 .result-col,
 #nav .dropdown {
     background: rgb(var(--surface-solid)) !important;

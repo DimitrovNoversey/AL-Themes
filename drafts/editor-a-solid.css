@@ -9,7 +9,8 @@
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
     overflow: hidden;
 }
-.list-editor-wrap :is(.el-dialog__header, .el-dialog__body, .list-editor, .body) { background: transparent !important; }
+/* inner parts clear; :not(.el-dialog) because the sheet itself also carries .list-editor */
+.list-editor-wrap :is(.el-dialog__header, .el-dialog__body, .list-editor, .body):not(.el-dialog) { background: transparent !important; }
 .v-modal { background: #050606 !important; opacity: 0.7 !important; }
 
 .list-editor-wrap .el-dialog__headerbtn { z-index: 2; }

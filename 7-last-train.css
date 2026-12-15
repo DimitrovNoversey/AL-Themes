@@ -1227,6 +1227,9 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 
 .medialist:is(.list, .compact) .entry:hover > * { background: transparent !important; }
 
+/* while a pop-up (list editor etc.) is open, drop the lift so a still-hovered row can't sit above its dark overlay */
+body:has(.v-modal) .medialist :is(.list-section, .entry) { z-index: auto !important; }
+
 .medialist:is(.list, .compact) .entry .cover .image { border-radius: 6px !important; }
 
 .medialist:is(.list, .compact) .entry:hover .cover .image {

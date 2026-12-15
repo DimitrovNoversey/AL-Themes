@@ -585,8 +585,8 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
 .tooltip:has(.circle) {
     display: flex !important;
     align-items: center;
-    gap: 12px;
-    padding: 10px 14px !important;
+    gap: 10px;
+    padding: 7px 11px !important;
 }
 
 .tooltip .content:has(.circle) {
@@ -595,15 +595,15 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
     align-items: center;
     gap: 8px;
     padding: 0 !important;
-    font-size: 1.6rem;
+    font-size: 1.3rem;
     font-weight: 800;
     color: rgb(var(--text-1));
     white-space: nowrap;
 }
 
 .tooltip .content .circle {
-    width: 10px !important;
-    height: 10px !important;
+    width: 8px !important;
+    height: 8px !important;
     margin: 0 !important;
     border-radius: 50%;
 }
@@ -612,9 +612,9 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
 body:has(.content) .tooltip.tooltip:has(.circle) .title.title { border-radius: 0 !important; }
 
 .tooltip:has(.circle) .title {
-    padding: 0 0 0 12px !important;
+    padding: 0 0 0 10px !important;
     border-left: 1px solid var(--line);
-    font-size: 1.3rem;
+    font-size: 1.15rem;
     font-weight: 700;
     color: rgb(var(--accent)) !important;
     white-space: nowrap;

@@ -795,11 +795,8 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 .activity-feed-wrap, .activity-feed { overflow: visible !important; }
 
 .activity-entry > .wrap:hover,
-.user-comments > .wrap > .comment-wrap:hover {   /* pops like a list row */
-    z-index: 3;
-    transform: scale(var(--row-pop-scale));
+.user-comments > .wrap > .comment-wrap:hover {
     background: color-mix(in srgb, rgb(var(--accent)) 10%, rgba(var(--surface-card))) !important;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
 }
 
 /* the real border gets clipped on the right on the live page, so the ring below draws the outline instead */

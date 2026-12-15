@@ -169,10 +169,12 @@ body {
     cursor: var(--cursor-default), auto !important;
 }
 
-* {
-    font-family: var(--font);
-    scrollbar-width: none;
-}
+* { scrollbar-width: none; }
+
+/* Mulish wins everywhere, also over AniList's own font rules (buttons, form fields, list editor).
+   :where keeps this at zero specificity, so AniList's !important icon font (el-icon-*) still wins;
+   code blocks keep their monospace */
+:where(*:not(code, pre, kbd, samp, pre *)) { font-family: var(--font) !important; }
 
 *::selection {
     background: rgba(var(--accent), 0.8);

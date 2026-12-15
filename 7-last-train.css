@@ -75,13 +75,14 @@
     --surface-panel: 20, 20, 20, 0.55;   /* the big content panel */
     --surface-card: 10, 10, 10, 0.5;     /* cards inside it */
     --surface-sunk: 10, 10, 10, 0.35;    /* frames around grids */
-    --surface-bar: 10, 12, 11, 0.82;     /* profile tabs, name pill, scrolled navbar */
+    --surface-bar: 12, 14, 13, 0.72;     /* profile tabs, name pill, scrolled navbar */
     --surface-solid: 16, 18, 17;         /* dropdowns, popups, tooltips */
-    --blur: 4px;
+    --blur: 10px;
 
     /* Hairlines */
     --line: rgba(var(--accent), 0.2);
     --line-strong: rgba(var(--accent), 0.55);
+    --line-bar: rgba(var(--accent), 0.16);   /* outline of the navbar, tabs and panel */
 
     /* Layout */
     --page-width: 1140px;
@@ -90,6 +91,8 @@
     --stack-gap: 18px;                 /* space between the left column's sections */
     --border-radius: 12px;             /* also read by the border-radius import */
     --radius-sm: 8px;
+    --tab-dash: 22px;                  /* marker under the current tab */
+    --tab-dash-hover: 14px;
     --fav-cols: 5;
 
     /* Hover pop */
@@ -235,7 +238,8 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
     padding: 8px 16px 10px;
     border-radius: var(--border-radius);
     background: rgba(var(--surface-bar));
-    border: 1px solid var(--line);
+    border: 1px solid var(--line-bar);
+    backdrop-filter: blur(var(--blur));
     color: rgb(var(--text-2));
     font-size: 2.2rem;
     font-weight: 700;
@@ -264,19 +268,25 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
     width: var(--page-width);
     height: 60px;
     background: rgba(var(--surface-bar)) !important;
-    border: 1px solid var(--line);
+    border: 1px solid var(--line-bar);
     border-top: 0;
     border-radius: 0 0 var(--border-radius) var(--border-radius) !important;
-    transition: background var(--t-fast), border-color var(--t-fast), top 0.4s ease !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    transition: background var(--t-fast), border-color var(--t-fast), box-shadow var(--t-fast), top 0.4s ease !important;
 }
 
 #nav.nav:not(:has(.quick-search.visible)) { backdrop-filter: blur(var(--blur)); }
 
+/* at the top of the page: no box, just the links over the art */
 #nav.nav.transparent {
     background: transparent !important;
     border-color: transparent;
+    box-shadow: none;
     backdrop-filter: none;
 }
+
+#nav.nav.transparent :is(.links .link, .browse-wrap) { text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6); }
+#nav.nav.transparent .wrap .search { background: rgba(12, 14, 13, 0.35); border-color: rgba(var(--accent), 0.22); }
 
 #nav .links .link,
 #nav .browse-wrap {
@@ -295,7 +305,7 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
     align-items: center;
     gap: 10px;
     padding: 7px 14px;
-    border: 1px solid var(--line);
+    border: 1px solid var(--line-bar);
     border-radius: var(--radius-sm);
     transition: border-color var(--t-fast);
 }
@@ -320,8 +330,8 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
     max-width: var(--page-width);
     margin: 0 auto;
     background: rgba(var(--surface-bar)) !important;
-    border: 1px solid var(--line);
-    border-bottom-color: var(--line);
+    border: 1px solid var(--line-bar);
+    border-bottom: 0;
     border-radius: var(--border-radius) var(--border-radius) 0 0;
     backdrop-filter: blur(var(--blur));
 }
@@ -331,8 +341,17 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
 .nav-wrap .nav > .link {
     position: relative;
     font-size: 0 !important;
-    padding: 15px 16px !important;
+    padding: 15px !important;
     background: none !important;
+    color: rgb(var(--text-3)) !important;
+    transition: color var(--t-fast);
+}
+
+.nav-wrap .nav > .link:hover { color: rgb(var(--text-1)) !important; }
+
+.nav-wrap .nav > .link:is(.router-link-exact-active, .router-link-active:not(:first-child)) {
+    color: rgb(var(--text-1)) !important;
+    font-weight: 700;
 }
 
 .nav-wrap .nav > .link::before {
@@ -346,29 +365,28 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
 .nav-wrap .nav > .link[href$="/social"]::before    { content: var(--tab-social); }
 .nav-wrap .nav > .link[href$="/reviews"]::before   { content: var(--tab-reviews); }
 
+/* short rounded dash under the word: a little on hover, full on the current tab */
 .nav-wrap .nav > .link::after {
     content: "";
     position: absolute;
     left: 50%;
-    right: 50%;
-    bottom: 0;
+    bottom: 8px;
+    width: 0;
     height: 2px;
+    border-radius: 2px;
     background: rgb(var(--accent));
-    transition: left var(--t-fast) var(--ease), right var(--t-fast) var(--ease);
+    transform: translateX(-50%);
+    transition: width var(--t-fast) var(--ease);
 }
 
-.nav-wrap .nav > .link:hover::after,
-.nav-wrap .nav > .link.router-link-exact-active::after,
-.nav-wrap .nav > .link.router-link-active:not(:first-child)::after {
-    left: 16px;
-    right: 16px;
-}
+.nav-wrap .nav > .link:hover::after { width: var(--tab-dash-hover); }
+.nav-wrap .nav > .link:is(.router-link-exact-active, .router-link-active:not(:first-child))::after { width: var(--tab-dash); }
 
 .user .content.container {
     padding: 30px !important;
     background: rgba(var(--surface-panel)) !important;
-    border: 1px solid var(--line);
-    border-top: 0;
+    border: 1px solid var(--line-bar);
+    border-top-color: rgba(var(--accent), 0.1);   /* faint seam under the tabs */
     border-radius: 0 0 var(--border-radius) var(--border-radius);
 }
 
@@ -1804,6 +1822,12 @@ svg.pie-chart path { stroke: rgb(var(--surface-solid)); stroke-width: 1.5px; }
 
 :is(.el-dropdown-menu__item, .el-select-dropdown__item.hover, .result):hover {
     background: rgba(var(--accent), 0.12) !important;
+}
+
+#nav .dropdown {
+    border: 1px solid var(--line);
+    border-radius: 10px !important;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5) !important;
 }
 
 .popper__arrow,

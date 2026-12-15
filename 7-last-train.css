@@ -94,7 +94,7 @@
     /* Hover pop */
     --fav-dim: 40%;                    /* brightness of favourites until hovered */
     --fav-page-dim: 70%;               /* same, on the favourites tab */
-    --fav-page-size: 92px;             /* min cover width on the favourites tab */
+    --fav-page-cols: 10;               /* covers per row on the favourites tab */
     --pop-scale: 1.12;
     --pop-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
     --row-hover-bg: color-mix(in srgb, rgb(var(--accent)) 45%, rgb(16, 18, 17));   /* list rows on hover: solid; raise 45% for lighter */
@@ -486,7 +486,7 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
 
 .favourites > .favourites:not(.preview) > .favourites-wrap {
     display: grid !important;
-    grid-template-columns: repeat(auto-fill, minmax(var(--fav-page-size), 1fr));
+    grid-template-columns: repeat(var(--fav-page-cols), minmax(0, 1fr));
     gap: 14px;
     margin: 0 !important;
     padding: 0 !important;

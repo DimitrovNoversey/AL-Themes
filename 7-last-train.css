@@ -523,7 +523,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     flex-direction: column;
 }
 
-.overview .desktop:has(> .genre-overview) > .section-header { order: 1; font-size: 0; }
+.overview .desktop:has(> .genre-overview) > .section-header { order: 1; font-size: 0; margin: 0 !important; padding-bottom: 10px; }
 .overview .desktop:has(> .genre-overview) > .section-header::before { content: var(--label-spotify); font-size: 1.4rem; }
 .overview .desktop:has(> .genre-overview) > .genre-overview { order: 2; }
 
@@ -544,8 +544,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 .overview .desktop:has(> .genre-overview)::before {
     order: 3;
     content: var(--label-discord);
-    margin: var(--stack-gap) 0 10px;
-    padding-left: 12px;
+    padding: var(--stack-gap) 0 10px 12px;   /* padding, not margin: no hover gaps that belong to nobody */
     font-size: 1.4rem;
     font-weight: 700;
     color: rgb(var(--text-1));

@@ -1411,7 +1411,7 @@ svg.pie-chart path { stroke: rgb(var(--surface-solid)); stroke-width: 1.5px; }
 /* voice actors / studios / staff: cards use the full width */
 .stats-wrap .header { max-width: none !important; }
 .stats-wrap .stat-cards.has-images { max-width: none !important; }
-.stats-wrap .stat-cards { gap: var(--stack-gap) !important; }
+.stats-wrap .stat-cards { grid-template-columns: minmax(0, 1fr) !important; gap: var(--stack-gap) !important; }   /* one full-width card per row on every tab */
 .stats-wrap .header { margin-bottom: var(--stack-gap) !important; }
 .stats-wrap .header .switch .option { font-size: 1.3rem !important; padding: 4px 12px !important; }
 

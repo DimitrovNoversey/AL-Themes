@@ -94,6 +94,8 @@
     --fav-dim: 40%;                    /* brightness of favourites until hovered */
     --pop-scale: 1.12;
     --pop-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+    --row-hover-bg: rgba(var(--accent), 0.3);   /* list rows on hover */
+    --row-pop-scale: 1.025;
 
     /* Motion */
     --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -801,12 +803,14 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 
 .medialist:is(.list, .compact) .entry:hover {
     z-index: 2;
-    transform: translateY(-2px);
+    transform: scale(var(--row-pop-scale));
     color: rgb(var(--text-1)) !important;
-    background: rgba(var(--surface-card)) !important;
+    background: var(--row-hover-bg) !important;
     border-radius: var(--radius-sm);
-    box-shadow: 0 0 0 1px var(--line-strong), 0 8px 20px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 0 0 1px var(--line-strong), 0 12px 28px rgba(0, 0, 0, 0.55);
 }
+
+.medialist:is(.list, .compact) .entry:hover > * { background: transparent !important; }
 
 .medialist:is(.list, .compact) .entry .cover .image { border-radius: 6px !important; }
 

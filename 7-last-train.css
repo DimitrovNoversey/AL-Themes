@@ -417,6 +417,10 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
 }
 
 .about > .content-wrap { scrollbar-width: none; }
+/* bio: drop the empty paragraphs (hidden links, blank lines) so the padding is even on all four sides */
+.about .markdown p:is(:empty, :has(> a:only-child:empty)) { display: none; }
+.about .markdown > :first-child { margin-top: 0 !important; }
+.about .markdown > :last-child { margin-bottom: 0 !important; }
 
 /*------------------------ FAVOURITES ------------------------*/
 .favourites:has(> .favourites-wrap.anime) > .section-header,

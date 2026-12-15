@@ -110,6 +110,7 @@
     --chart-4: color-mix(in srgb, rgb(var(--accent)) 45%, rgb(16, 18, 17));
     --chart-5: color-mix(in srgb, rgb(var(--accent)) 33%, rgb(16, 18, 17));
     --chart-6: color-mix(in srgb, rgb(var(--accent)) 24%, rgb(16, 18, 17));
+    --chart-guides: repeating-linear-gradient(180deg, rgba(var(--accent), 0.07) 0 1px, transparent 1px 35px);
     --bar-gap: 34px;                   /* space between bars in the stats bar charts */
     --pop-scale: 1.12;
     --pop-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
@@ -1608,11 +1609,12 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 
 .stats .line-chart { overflow: visible; }
 
-/* guides sit on the scroller (scrolling with it, across its full width), level with the 140px chart */
+/* guides: a line every 35px over the 140px chart (top, three between, baseline). On line charts they sit on the
+   scroller so they scroll with it across its full width; the chart starts 30px down */
 .stats .stats-wrap section .horizontal-scroller:has(> .line-chart-wrap) {
-    background: repeating-linear-gradient(180deg, transparent 0 34px, rgba(var(--accent), 0.07) 34px 35px)
-        0 31px / 100% 141px repeat-x local !important;
+    background: var(--chart-guides) 0 30px / 100% 141px repeat-x local !important;
 }
+.stats .bar-chart { background: var(--chart-guides) 0 0 / 100% 140px repeat-x; }
 
 .stats .point-label { font-size: 1.15rem; font-weight: 700; fill: rgb(var(--text-3)) !important; }
 .stats .x-axis .label { font-size: 1.15rem; color: rgb(var(--text-3)) !important; fill: rgb(var(--text-3)) !important; }

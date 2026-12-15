@@ -1258,55 +1258,54 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     box-shadow: var(--pop-shadow);
 }
 
-/* sidebar: same cards as the list page */
-.stats > .filters .filter-wrap { display: flex; flex-direction: column; gap: var(--stack-gap); }
+/* sidebar: no cards, a hairline rail with a sage marker on the current page */
+.stats > .filters .filter-wrap { display: flex; flex-direction: column; gap: 0; }
 
 .stats > .filters .filter-group {
     display: flex;
     flex-direction: column;
-    gap: 2px;
-    margin: 0 !important;
-    padding: 14px 12px;
-    background: rgba(var(--surface-card));
-    border: 1px solid var(--line);
-    border-radius: var(--border-radius);
+    gap: 0;
+    margin: 0 0 var(--stack-gap) !important;
+    padding: 0;
+    background: none !important;
 }
 
 .stats > .filters .group-header {
-    margin: 0 0 6px !important;
-    padding: 0 10px 10px;
-    font-size: 1.3rem;
-    color: rgb(var(--text-1)) !important;
-    border-bottom: 1px solid var(--line);
+    margin: 0 !important;
+    padding: 0 0 10px 14px;
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+    color: rgb(var(--text-3)) !important;
 }
 
 .stats > .filters .filter-group a,
 .stats > .filters .hohStatsTrigger {
     display: block;
     margin: 0 !important;
-    padding: 6px 10px !important;
+    padding: 7px 14px !important;
     font-size: 1.3rem !important;
     font-weight: 600;
     color: rgb(var(--text-2)) !important;
     text-transform: lowercase;
     background: none !important;
-    border-radius: var(--radius-sm) !important;
-    transition: background var(--t-fast), color var(--t-fast);
-}
-
-.stats > .filters :is(.filter-group a, .hohStatsTrigger):hover { color: rgb(var(--text-1)) !important; background: rgba(var(--accent), 0.08) !important; }
-.stats > .filters .filter-group a.router-link-active { color: rgb(var(--text-1)) !important; background: rgba(var(--accent), 0.16) !important; }
-
-/* automail's extra links: outlined pills under the groups */
-.stats > .filters .filter-wrap:has(> .hohStatsTrigger) { gap: 6px; }
-.stats > .filters .filter-group + .hohStatsTrigger { margin-top: calc(var(--stack-gap) - 6px) !important; }
-.stats > .filters .hohStatsTrigger {
-    padding: 8px 14px !important;
+    border-left: 1px solid var(--line);
+    border-radius: 0 !important;
     cursor: pointer;
-    background: rgba(var(--surface-card)) !important;
-    border: 1px solid var(--line);
-    border-radius: var(--border-radius) !important;
+    transition: color var(--t-fast), border-color var(--t-fast), box-shadow var(--t-fast);
 }
+
+.stats > .filters :is(.filter-group a, .hohStatsTrigger):hover { color: rgb(var(--text-1)) !important; border-left-color: var(--line-strong); }
+
+/* marker drawn as an inset shadow so the text doesn't shift */
+.stats > .filters .filter-group a.router-link-active {
+    color: rgb(var(--text-1)) !important;
+    font-weight: 800;
+    border-left-color: rgb(var(--accent));
+    box-shadow: inset 2px 0 0 rgb(var(--accent));
+}
+
+/* automail's extra links: same rail, dashed and quieter */
+.stats > .filters .hohStatsTrigger { border-left-style: dashed; color: rgb(var(--text-3)) !important; }
 
 /* page headers and section headings */
 .stats-wrap .header > .title,
@@ -1336,24 +1335,29 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 .stats .stats-wrap section :is(.bar-chart-wrap, .line-chart-wrap) { padding-top: 30px !important; }
 .stats-wrap section .draggable + .heading { margin-top: 26px; }
 
+/* bars: dim body, bright cap, hairline baseline */
 .stats .bar {
-    background: linear-gradient(to top, rgba(var(--accent), 0.55), rgb(var(--accent))) !important;
-    border-radius: 6px 6px 2px 2px !important;
-    transition: height 0.4s ease-in-out, filter var(--t-fast);
+    width: 60% !important;
+    max-width: 56px !important;
+    background: rgba(var(--accent), 0.22) !important;
+    border-top: 3px solid rgb(var(--accent));
+    border-radius: 3px 3px 0 0 !important;
+    transition: height 0.4s ease-in-out, background var(--t-fast);
 }
 
-.stats .bar-wrap:hover .bar { filter: brightness(1.2); }
+.stats .bar-chart { border-bottom: 1px solid var(--line-strong); }
+.stats .bar-wrap:hover .bar { background: rgba(var(--accent), 0.4) !important; }
 .stats :is(.bar-wrap, .x-axis) .label, .stats .point-label { color: rgb(var(--text-2)); fill: rgb(var(--text-2)) !important; }
 
 .stats .line { stroke: rgb(var(--accent)) !important; stroke-width: 2px !important; }
 .stats .area { fill: rgba(var(--accent), 0.16) !important; }
 .stats .point { fill: rgb(var(--accent)) !important; }
 
-/* pie charts: three matching cards, theme palette, dot legend */
+/* pie charts: three matching cards, donut, list legend */
 .stats-wrap .pie-charts { gap: var(--stack-gap) !important; margin: 0 0 var(--stack-gap) !important; }
 
 .stats-wrap .pie-chart.vertical-layout {
-    padding: 16px 20px 20px !important;
+    padding: 16px 20px 12px !important;
     background: rgba(var(--surface-card)) !important;
     border: 1px solid var(--line);
     border-radius: var(--border-radius) !important;
@@ -1370,6 +1374,17 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     border-bottom: 1px solid var(--line);
 }
 
+/* donut: the pie scaled up with its middle masked out (no colour to match) */
+.stats-wrap .pie-chart-wrap { display: flex; justify-content: center; padding: 26px 0 30px; background: none !important; }
+
+.stats .stats-wrap svg.pie-chart.pie-chart {   /* outranks the shared card-background rule */
+    transform: scale(1.6);
+    background: none !important;
+    border-radius: 0 !important;
+    -webkit-mask: radial-gradient(circle closest-side, transparent 57%, #000 58%);
+    mask: radial-gradient(circle closest-side, transparent 57%, #000 58%);
+}
+
 svg.pie-chart path:nth-child(1) { fill: var(--chart-1); }
 svg.pie-chart path:nth-child(2) { fill: var(--chart-2); }
 svg.pie-chart path:nth-child(3) { fill: var(--chart-3); }
@@ -1378,19 +1393,26 @@ svg.pie-chart path:nth-child(5) { fill: var(--chart-5); }
 svg.pie-chart path:nth-child(n + 6) { fill: var(--chart-6); }
 svg.pie-chart path { stroke: rgb(var(--surface-solid)); stroke-width: 1.5px; }
 
+/* legend: plain rows with a dot, hairline between, big percent */
 .stats-wrap .pie-chart .label-wrap {
     position: relative;
-    margin-bottom: 4px !important;
-    padding-left: 26px !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 !important;
+    padding: 10px 4px 10px 22px !important;
     color: rgb(var(--text-1)) !important;
-    background: rgba(var(--surface-sunk)) !important;
-    border-radius: var(--radius-sm) !important;
+    background: none !important;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0 !important;
 }
+
+.stats-wrap .pie-chart .label-wrap:last-child { border-bottom: 0; }
 
 .stats-wrap .pie-chart .label-wrap::before {
     content: "";
     position: absolute;
-    left: 10px;
+    left: 4px;
     top: 50%;
     width: 8px;
     height: 8px;
@@ -1406,7 +1428,7 @@ svg.pie-chart path { stroke: rgb(var(--surface-solid)); stroke-width: 1.5px; }
 .stats-wrap .pie-chart .label-wrap:nth-child(n + 6)::before { background: var(--chart-6); }
 
 .stats-wrap .pie-chart .label { text-transform: lowercase; }
-.stats-wrap .pie-chart .percent { color: rgb(var(--accent)) !important; background: none !important; font-weight: 800; }
+.stats-wrap .pie-chart .percent { padding: 0 !important; font-size: 1.8rem; font-weight: 800; color: rgb(var(--accent)) !important; background: none !important; }
 
 /* voice actors / studios / staff: cards use the full width */
 .stats-wrap .header { max-width: none !important; }

@@ -855,7 +855,11 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     padding: 0 0 0 26px !important;   /* dots sit inside the box, so the open animation's clip doesn't cut them */
 }
 
-.activity-replies > .scroller:not(:has(*)) { display: none; }
+.activity-replies > .scroller:not(:has(*)),
+.activity-replies > .scroller:not(:has(> :not([slot="spinner"]))) { display: none; }
+
+/* AniList's emoji spinner (replies loading, load more) */
+.scroller > [slot="spinner"], .emoji-spinner { display: none !important; }
 
 .activity-replies > .reply.reply {
     position: relative;

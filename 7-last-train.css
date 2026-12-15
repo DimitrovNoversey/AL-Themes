@@ -95,6 +95,7 @@
     --fav-dim: 40%;                    /* brightness of favourites until hovered */
     --fav-page-dim: 70%;               /* same, on the favourites tab */
     --fav-page-cols: 10;               /* covers per row on the favourites tab */
+    --social-cols: 9;                  /* avatars per row on the social tab */
 
     /* stats tab pie charts, largest slice first */
     --chart-1: rgb(var(--accent));
@@ -1261,7 +1262,8 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 /* sidebar: no cards, a hairline rail with a sage marker on the current page */
 .stats > .filters .filter-wrap { display: flex; flex-direction: column; gap: 0; }
 
-.stats > .filters .filter-group {
+/* (the social tab's sidebar shares these rules) */
+:is(.stats > .filters, .user-social > .filters) .filter-group {
     display: flex;
     flex-direction: column;
     gap: 0;
@@ -1270,7 +1272,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     background: none !important;
 }
 
-.stats > .filters .group-header {
+:is(.stats > .filters, .user-social > .filters) .group-header {
     margin: 0 !important;
     padding: 0 0 10px 14px;
     font-size: 1.1rem;
@@ -1279,7 +1281,8 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 }
 
 .stats > .filters .filter-group a,
-.stats > .filters .hohStatsTrigger {
+.stats > .filters .hohStatsTrigger,
+.user-social > .filters .filter-group > span {
     display: block;
     margin: 0 !important;
     padding: 7px 14px !important;
@@ -1294,9 +1297,11 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     transition: color var(--t-fast), border-color var(--t-fast), box-shadow var(--t-fast);
 }
 
+.user-social > .filters .filter-group > span:hover,
 .stats > .filters :is(.filter-group a, .hohStatsTrigger):hover { color: rgb(var(--text-1)) !important; border-left-color: var(--line-strong); }
 
 /* marker drawn as an inset shadow so the text doesn't shift */
+.user-social > .filters .filter-group > span.active,
 .stats > .filters .filter-group a.router-link-active {
     color: rgb(var(--text-1)) !important;
     font-weight: 800;
@@ -1436,6 +1441,65 @@ svg.pie-chart path { stroke: rgb(var(--surface-solid)); stroke-width: 1.5px; }
 .stats-wrap .stat-cards { grid-template-columns: minmax(0, 1fr) !important; gap: var(--stack-gap) !important; }   /* one full-width card per row on every tab */
 .stats-wrap .header { margin-bottom: var(--stack-gap) !important; }
 .stats-wrap .header .switch .option { font-size: 1.3rem !important; padding: 4px 12px !important; }
+
+/*------------------------ SOCIAL TAB ------------------------*/
+/* following / followers: avatar grid that fills the row, dim and pop like favourites */
+.user-follow > .wrap {
+    grid-template-columns: repeat(var(--social-cols), minmax(0, 1fr)) !important;
+    grid-template-rows: none !important;
+    gap: 14px !important;
+}
+
+.user-follow .follow-card { width: auto !important; }
+
+.user-follow .follow-card .avatar {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 1;
+    border-radius: var(--radius-sm) !important;
+    filter: brightness(var(--fav-page-dim));
+    outline: 1px solid transparent;
+    transition: filter var(--t-fast), transform var(--t-fast) var(--ease), box-shadow var(--t-fast), outline-color var(--t-fast);
+}
+
+.user-follow .follow-card:hover .avatar {
+    position: relative;
+    z-index: 3;
+    filter: brightness(1);
+    transform: scale(var(--pop-scale));
+    box-shadow: var(--pop-shadow);
+    outline-color: rgb(var(--accent));
+}
+
+/* name sits on a fade at the bottom instead of darkening the whole picture */
+.user-follow .follow-card .name {
+    align-items: flex-end;
+    padding: 8px 6px !important;
+    font-size: 1.2rem !important;
+    line-height: 1.2;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent 55%) !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.user-follow .follow-card .unfollow { z-index: 4; border-radius: 50% !important; }
+
+/* forum comments: thread title as a small header above its comment card */
+.user-comments > .wrap > .title {
+    display: block !important;
+    padding: 0 4px 8px !important;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: rgb(var(--text-2)) !important;
+    transition: color var(--t-fast);
+}
+
+.user-comments > .wrap > .title:hover { color: rgb(var(--accent)) !important; }
+.user-comments > .wrap > .comment-wrap { margin: 0 0 var(--stack-gap) !important; padding: 4px 6px !important; }
+.user-comments .comment-wrap .children:empty { display: none; }
+.user-comments .comment-wrap:hover { border-color: var(--line-strong) !important; }
+
+/* messages are activity entries; keep them in step with the feed */
+.user-messages .activity-entry { margin-bottom: var(--stack-gap) !important; }
 
 /*------------------------ DROPDOWNS, POPUPS, MISC ------------------------*/
 .el-select-dropdown,

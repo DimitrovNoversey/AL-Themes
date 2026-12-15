@@ -544,7 +544,8 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 .overview .desktop:has(> .genre-overview)::before {
     order: 3;
     content: var(--label-discord);
-    padding: var(--stack-gap) 0 10px 12px;   /* padding, not margin: no hover gaps that belong to nobody */
+    margin-top: var(--stack-gap);
+    padding: 0 0 10px 12px;
     font-size: 1.4rem;
     font-weight: 700;
     color: rgb(var(--text-1));
@@ -558,6 +559,13 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     border-radius: var(--border-radius);
     background: rgba(var(--surface-card)) var(--discord-widget) center / contain no-repeat;
 }
+
+/* the block itself ignores the mouse, only its header/boxes react,
+   so the gap between spotify and discord is dead space */
+.overview .desktop:has(> .genre-overview) { pointer-events: none; }
+.overview .desktop:has(> .genre-overview) > *,
+.overview .desktop:has(> .genre-overview)::before,
+.overview .desktop:has(> .genre-overview)::after { pointer-events: auto; }
 
 .overview .desktop:has(> .genre-overview):hover:not(:has(> :hover))::after {
     background: var(--discord-hover) center / cover no-repeat, rgba(var(--surface-card));

@@ -767,8 +767,12 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 
 .activity-feed .activity-entry {
     grid-column: 1 / -1 !important;
-    margin-bottom: 10px !important;
+    margin-bottom: 8px !important;   /* same gap as between replies */
 }
+
+/* load more: same 8px under the last activity (cancels the wrap's grid gap and AniList's 20px) */
+.activity-feed-wrap > .scroller { margin-top: -12px !important; }
+.activity-feed-wrap > .scroller .load-more { margin-top: 0 !important; }
 
 .activity-entry > .wrap,
 .user-comments > .wrap > .comment-wrap {   /* forum comments on the social tab behave like activities */

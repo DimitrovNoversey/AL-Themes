@@ -871,6 +871,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 .activity-replies > .reply:hover::before { background: rgb(var(--accent)); box-shadow: 0 0 0 3px rgb(var(--surface-solid)), 0 0 8px rgb(var(--accent)); }
 .activity-replies .reply-markdown { padding-left: 40px; margin-top: 6px; }   /* lines up with the name */
 .activity-replies .reply-markdown .markdown > :last-child { margin-bottom: 0 !important; }
+.activity-replies .reply-markdown .markdown > p:first-child { margin-top: 0 !important; }   /* plain text starts right under the name; headings keep their own space */
 .activity-replies > .activity-edit { position: relative; overflow: visible !important; margin: 0 0 4px !important; border: 1px solid var(--line); }
 
 /* the rail: one segment per reply (covering the gap above it), then an elbow that turns into the composer */

@@ -111,6 +111,7 @@
     --chart-5: color-mix(in srgb, rgb(var(--accent)) 33%, rgb(16, 18, 17));
     --chart-6: color-mix(in srgb, rgb(var(--accent)) 24%, rgb(16, 18, 17));
     --chart-guides: repeating-linear-gradient(180deg, rgba(var(--accent), 0.07) 0 1px, transparent 1px 35px);
+    --chart-top: 21px;                 /* room above the charts: with the heading's 14px gap, the heading line sits one guide step (35px) above the first guide */
     --bar-gap: 34px;                   /* space between bars in the stats bar charts */
     --pop-scale: 1.12;
     --pop-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
@@ -1573,7 +1574,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     box-shadow: none !important;
     border: 0 !important;
 }
-.stats .stats-wrap section :is(.bar-chart-wrap, .line-chart-wrap) { padding-top: 30px !important; }
+.stats .stats-wrap section :is(.bar-chart-wrap, .line-chart-wrap) { padding-top: var(--chart-top) !important; }
 .stats-wrap section .draggable + .heading { margin-top: 26px; }
 
 /* bars: dim body, bright cap, hairline baseline */
@@ -1610,9 +1611,9 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 .stats .line-chart { overflow: visible; }
 
 /* guides: a line every 35px over the 140px chart (top, three between, baseline). On line charts they sit on the
-   scroller so they scroll with it across its full width; the chart starts 30px down */
+   scroller so they scroll with it across its full width; the chart starts --chart-top down */
 .stats .stats-wrap section .horizontal-scroller:has(> .line-chart-wrap) {
-    background: var(--chart-guides) 0 30px / 100% 141px repeat-x local !important;
+    background: var(--chart-guides) 0 var(--chart-top) / 100% 141px repeat-x local !important;
 }
 .stats .bar-chart { background: var(--chart-guides) 0 0 / 100% 140px repeat-x; }
 

@@ -535,7 +535,8 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     background: rgba(var(--surface-card)) var(--spotify-widget) center / contain no-repeat !important;
 }
 
-.overview .genre-overview.content-wrap:hover {
+.overview .genre-overview.content-wrap:hover,
+.overview .desktop:has(> .section-header:hover) > .genre-overview.content-wrap {
     background: var(--spotify-hover) center / cover no-repeat, rgba(var(--surface-card)) !important;
 }
 

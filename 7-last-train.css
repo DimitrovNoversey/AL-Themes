@@ -383,13 +383,7 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
     grid-column-gap: var(--col-gap) !important;
 }
 
-/* left: about -> widgets -> favourites -> history */
-.overview > .section:first-child {
-    display: flex;
-    flex-direction: column;
-}
-
-.overview > .section:first-child > .desktop:has(> .activity-history) { order: 1; }
+/* left column keeps AniList's order: about -> history -> widgets -> favourites */
 
 .overview .section-header {
     font-weight: 700;
@@ -548,32 +542,46 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 
 .list-stats > .stats-wrap {
     display: grid !important;
+    grid-auto-flow: row !important;
     grid-template-columns: auto minmax(0, 1fr);
     grid-template-areas: "big a" "big b";
     align-items: center;
-    column-gap: 18px;
-    row-gap: 0.6rem;
+    column-gap: 22px;
+    padding: 22px 24px 16px !important;
+    text-align: left !important;
 }
 
 .list-stats .stat:nth-child(1) { grid-area: big; }
-.list-stats .stat:nth-child(2) { grid-area: a; }
-.list-stats .stat:nth-child(3) { grid-area: b; }
+.list-stats .stat:nth-child(2) { grid-area: a; align-self: end; padding-bottom: 6px; }
+.list-stats .stat:nth-child(3) { grid-area: b; align-self: start; padding-top: 6px; }
+
+/* small stats: value and label on one line, behind a divider */
+.list-stats .stat:not(:first-child) {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding-left: 22px;
+    border-left: 1px solid var(--line);
+}
 
 .list-stats .stat .value {
+    padding-bottom: 0 !important;
     font-size: 2rem;
     font-weight: 700;
+    line-height: 1;
     color: rgb(var(--accent));
     transition: color var(--t-fast);
 }
 
 .list-stats .stat:nth-child(1) .value {
+    padding-bottom: 6px !important;
     font-size: 5rem;
     font-weight: 800;
     color: rgb(var(--text-1));
 }
 
 .list-stats .stat:hover .value { color: rgb(var(--text-1)); }
-.list-stats .stat .label { font-size: 1.1rem; }
+.list-stats .stat .label { font-size: 1.2rem; white-space: nowrap; }
 .list-stats .footer { background: none !important; }
 .user.user-page-unscoped .progress .bar { background: rgb(var(--accent)) !important; }
 

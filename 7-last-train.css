@@ -93,6 +93,8 @@
 
     /* Hover pop */
     --fav-dim: 40%;                    /* brightness of favourites until hovered */
+    --fav-page-dim: 70%;               /* same, on the favourites tab */
+    --fav-page-size: 92px;             /* min cover width on the favourites tab */
     --pop-scale: 1.12;
     --pop-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
     --row-hover-bg: color-mix(in srgb, rgb(var(--accent)) 45%, rgb(16, 18, 17));   /* list rows on hover: solid; raise 45% for lighter */
@@ -461,6 +463,71 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
 .favourite.studio {
     background: transparent !important;
     box-shadow: none !important;
+}
+
+/* favourites tab: each type is a card, covers fill the row, studios as pills */
+.favourites > .favourites:not(.preview) {
+    margin: 0 0 var(--stack-gap) !important;
+    padding: 16px 18px 18px;
+    background: rgba(var(--surface-card));
+    border: 1px solid var(--line);
+    border-radius: var(--border-radius);
+}
+
+.favourites > .favourites:not(.preview) > .section-header {
+    margin: 0 0 14px !important;
+    padding: 0 2px 12px !important;
+    font-weight: 800;
+    color: rgb(var(--text-1));
+    border-bottom: 1px solid var(--line);
+}
+
+.favourites > .favourites:not(.preview) > .section-header::before { font-size: 1.5rem; }
+
+.favourites > .favourites:not(.preview) > .favourites-wrap {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(var(--fav-page-size), 1fr));
+    gap: 14px;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: none !important;
+    border: 0 !important;
+}
+
+.favourites > .favourites:not(.preview) > .favourites-wrap > .favourite:not(.studio) {
+    width: auto !important;
+    height: auto !important;
+    aspect-ratio: 85 / 115;
+    margin: 0 !important;
+    border-radius: var(--radius-sm) !important;
+    filter: brightness(var(--fav-page-dim));
+}
+
+.favourites > .favourites:not(.preview) > .favourites-wrap > .favourite:not(.studio):hover { filter: brightness(1); }
+
+.favourites > .favourites:not(.preview) > .favourites-wrap.studios {
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: flex-start !important;
+    gap: 8px;
+}
+
+.favourites > .favourites:not(.preview) .favourite.studio {
+    padding: 8px 16px !important;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: rgb(var(--text-2)) !important;
+    background: rgba(var(--surface-sunk)) !important;
+    border: 1px solid var(--line);
+    border-radius: var(--border-radius) !important;
+    transition: color var(--t-fast), background var(--t-fast), border-color var(--t-fast);
+}
+
+.favourites > .favourites:not(.preview) .favourite.studio:hover {
+    color: rgb(var(--text-1)) !important;
+    background: rgba(var(--accent), 0.14) !important;
+    border-color: var(--line-strong);
 }
 
 /* hover label (AniList's own tooltip) */

@@ -94,7 +94,7 @@
     --fav-dim: 40%;                    /* brightness of favourites until hovered */
     --pop-scale: 1.12;
     --pop-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
-    --row-hover-bg: rgba(var(--accent), 0.3);   /* list rows on hover */
+    --row-hover-bg: color-mix(in srgb, rgb(var(--accent)) 45%, rgb(16, 18, 17));   /* list rows on hover: solid; raise 45% for lighter */
     --row-pop-scale: 1.025;
 
     /* Motion */

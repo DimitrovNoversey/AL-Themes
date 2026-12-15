@@ -333,6 +333,8 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
     border: 1px solid var(--line-bar);
     border-bottom: 0;
     border-radius: var(--border-radius) var(--border-radius) 0 0;
+    position: relative;
+    z-index: 1;   /* lets the tab dash sit on top of the panel's seam */
     backdrop-filter: blur(var(--blur));
 }
 
@@ -365,12 +367,12 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
 .nav-wrap .nav > .link[href$="/social"]::before    { content: var(--tab-social); }
 .nav-wrap .nav > .link[href$="/reviews"]::before   { content: var(--tab-reviews); }
 
-/* short rounded dash under the word: a little on hover, full on the current tab */
+/* short rounded dash on the seam between tabs and panel: a little on hover, full on the current tab */
 .nav-wrap .nav > .link::after {
     content: "";
     position: absolute;
     left: 50%;
-    bottom: 8px;
+    bottom: -1px;
     width: 0;
     height: 2px;
     border-radius: 2px;

@@ -758,6 +758,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 }
 
 .list-stats .stat:hover .value { color: rgb(var(--text-1)); }
+.list-stats .stat:nth-child(1):hover .value { color: rgb(var(--accent)); }   /* the big total swaps the other way */
 .list-stats .stat .label { font-size: 1.2rem; white-space: nowrap; }
 .list-stats .footer { background: none !important; }
 .user.user-page-unscoped .progress .bar { background: rgb(var(--accent)) !important; }
@@ -850,8 +851,8 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     display: flex;
     flex-direction: column;
     gap: 8px;
-    margin: 6px 0 0 26px !important;
-    padding: 0 0 0 20px !important;
+    margin: 6px 0 0 20px !important;
+    padding: 0 0 0 26px !important;   /* dots sit inside the box, so the open animation's clip doesn't cut them */
 }
 
 .activity-replies > .scroller:not(:has(*)) { display: none; }

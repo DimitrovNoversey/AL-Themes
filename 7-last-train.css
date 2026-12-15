@@ -83,6 +83,7 @@
     --line: rgba(var(--accent), 0.2);
     --line-strong: rgba(var(--accent), 0.55);
     --line-bar: rgba(var(--accent), 0.16);   /* outline of the navbar, tabs and panel */
+    --seam: color-mix(in srgb, rgb(var(--accent)) 14%, rgb(20, 23, 22));   /* solid line between tabs and panel */
 
     /* Layout */
     --page-width: 1140px;
@@ -338,6 +339,19 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
     backdrop-filter: blur(var(--blur));
 }
 
+/* solid seam drawn over the join: where the two blurred layers meet, the GPU can let a bright sliver
+   of the art through, so this covers it instead of relying on the edges lining up */
+.header-wrap > .nav-wrap::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--seam);
+    pointer-events: none;
+}
+
 .nav-wrap .nav { justify-content: center; align-items: stretch; height: 100%; padding-bottom: 0 !important; margin-bottom: 0 !important; }
 
 .nav-wrap .nav > .link {
@@ -368,15 +382,16 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
 .nav-wrap .nav > .link[href$="/social"]::before    { content: var(--tab-social); }
 .nav-wrap .nav > .link[href$="/reviews"]::before   { content: var(--tab-reviews); }
 
-/* short rounded dash on the seam between tabs and panel: a little on hover, full on the current tab */
+/* short rounded dash over the seam between tabs and panel: a little on hover, full on the current tab */
 .nav-wrap .nav > .link::after {
     content: "";
     position: absolute;
     left: 50%;
-    bottom: 0;   /* rests on the seam */
+    bottom: -1px;   /* drawn over the seam */
+    z-index: 1;
     width: 0;
     height: 2px;
-    border-radius: 2px 2px 0 0;
+    border-radius: 2px;
     background: rgb(var(--accent));
     transform: translateX(-50%);
     transition: width var(--t-fast) var(--ease);

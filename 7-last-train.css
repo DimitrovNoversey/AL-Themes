@@ -1870,7 +1870,8 @@ svg.pie-chart path { stroke: rgb(var(--surface-solid)); stroke-width: 1.5px; }
 .overview > .section > :nth-child(5), .activity-feed > :nth-child(5) { animation-delay: calc(var(--stagger) * 4); }
 .overview > .section > :nth-child(n + 6), .activity-feed > :nth-child(n + 6) { animation-delay: calc(var(--stagger) * 5); }
 
-/* replies unfold out of the activity: the thread grows open, the rail draws down, replies settle in one by one */
+/* replies unfold animation: switched off for now (remove the comment markers to bring it back)
+ replies unfold out of the activity: the thread grows open, the rail draws down, replies settle in one by one 
 @keyframes lt-thread-open { from { grid-template-rows: 0fr; } to { grid-template-rows: 1fr; } }
 @keyframes lt-thread-clip { 0%, 99% { overflow: hidden; } }
 @keyframes lt-reply-in { from { opacity: 0; transform: translateY(-6px); } }
@@ -1889,6 +1890,7 @@ svg.pie-chart path { stroke: rgb(var(--surface-solid)); stroke-width: 1.5px; }
 .activity-replies > :nth-child(3) { animation-delay: 100ms; }
 .activity-replies > :nth-child(4) { animation-delay: 150ms; }
 .activity-replies > :nth-child(n + 5) { animation-delay: 200ms; }
+*/
 
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {

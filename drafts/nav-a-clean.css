@@ -1,0 +1,80 @@
+/*======================== NAVBAR + TABS · A CLEAN ========================*/
+/* Paste at the very END of 7-last-train.css: it only overrides. */
+:root {
+    --bar-bg: 12, 14, 13, 0.72;          /* was --surface-bar at 0.82 */
+    --bar-blur: 10px;
+    --bar-line: rgba(var(--accent), 0.16);
+    --tab-dash: 22px;                    /* current tab marker width */
+    --tab-dash-hover: 14px;
+}
+
+/* global navbar: no box over the art, a dark floating bar once scrolled */
+#nav.nav {
+    background: rgba(var(--bar-bg)) !important;
+    border-color: var(--bar-line);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+#nav.nav:not(:has(.quick-search.visible)) { backdrop-filter: blur(var(--bar-blur)); }
+#nav.nav.transparent {
+    background: transparent !important;
+    border-color: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+}
+#nav.nav.transparent :is(.links .link, .browse-wrap) { text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6); }
+#nav.nav.transparent .wrap .search { background: rgba(12, 14, 13, 0.35); border-color: rgba(var(--accent), 0.22); }
+#nav .wrap .search { border-color: var(--bar-line); }
+
+/* browse dropdown: same solid look, rounder, softer shadow */
+#nav .dropdown {
+    border: 1px solid var(--line);
+    border-radius: 10px !important;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* name pill matches the bars */
+.name-wrapper > .name {
+    background: rgba(var(--bar-bg));
+    border-color: var(--bar-line);
+    backdrop-filter: blur(var(--bar-blur));
+}
+
+/* profile tabs + panel read as one block, faint seam between them */
+.header-wrap > .nav-wrap {
+    background: rgba(var(--bar-bg)) !important;
+    border-color: var(--bar-line);
+    border-bottom: 0;
+    backdrop-filter: blur(var(--bar-blur));
+}
+.user .content.container {
+    border-color: var(--bar-line);
+    border-top: 1px solid rgba(var(--accent), 0.1);
+}
+.user .content.container:not(:has(.el-dialog__wrapper)) { backdrop-filter: blur(var(--bar-blur)); }
+
+/* tabs: dim when idle, short rounded dash instead of a long underline */
+.nav-wrap .nav > .link {
+    padding: 15px !important;
+    color: rgb(var(--text-3)) !important;
+    transition: color var(--t-fast);
+}
+.nav-wrap .nav > .link:hover { color: rgb(var(--text-1)) !important; }
+.nav-wrap .nav > .link:is(.router-link-exact-active, .router-link-active:not(:first-child)) {
+    color: rgb(var(--text-1)) !important;
+    font-weight: 700;
+}
+.nav-wrap .nav > .link::after {
+    left: 50%;
+    right: auto;
+    bottom: 8px;
+    width: 0;
+    border-radius: 2px;
+    transform: translateX(-50%);
+    transition: width var(--t-fast) var(--ease);
+}
+.nav-wrap .nav > .link:hover::after { left: 50%; right: auto; width: var(--tab-dash-hover); }
+.nav-wrap .nav > .link:is(.router-link-exact-active, .router-link-active:not(:first-child))::after {
+    left: 50%;
+    right: auto;
+    width: var(--tab-dash);
+}

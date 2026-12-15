@@ -51,6 +51,7 @@
     --discord-widget: url("https://dimi-discord-widget.vercel.app/api/discord-widget");
     --discord-hover: url("https://files.catbox.moe/39gzfu.webp");
     --discord-h: 130px;
+    --discord-img-h: 144px;            /* widget image size, independent of the box */
 
     /* Cursors (files live in /cursor of this repo) */
     --cursor-default: url("https://cdn.jsdelivr.net/gh/DimitrovNoversey/AL-Themes@main/cursor/dark/arrow.cur");
@@ -669,7 +670,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     min-height: var(--discord-h);
     border: 1px solid var(--line);
     border-radius: var(--border-radius);
-    background: rgba(var(--surface-card)) var(--discord-widget) center / contain no-repeat;
+    background: rgba(var(--surface-card)) var(--discord-widget) center / auto var(--discord-img-h) no-repeat;
 }
 
 /* the block itself ignores the mouse, only its header/boxes react,

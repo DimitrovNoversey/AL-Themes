@@ -990,19 +990,19 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     color: rgb(var(--text-1));
     background: rgba(20, 20, 20, 0.7);
     border-radius: 0 !important;
-    transition: height 0.1s, background 0.1s;
+    transition: height 0.15s var(--ease), background 0.15s;
 }
 
 .entry-dropdown.entry-dropdown:hover {   /* doubled class beats AniList's scale(1.1) hover */
-    height: 20px !important;
+    height: 25px !important;
     transform: none !important;
     background: rgba(var(--surface-solid), 0.85) !important;
 }
 
 .list.small .entry-dropdown { width: 50px !important; }
 .entry-dropdown .el-dropdown-link { display: flex; justify-content: center; height: 100%; }
-.entry-dropdown :is(svg, path) { fill: rgb(var(--text-1)) !important; color: rgb(var(--text-1)) !important; transition: transform 0.1s; }
-.entry-dropdown:hover :is(svg, path) { transform: translateY(2px) !important; }
+.entry-dropdown :is(svg, path) { fill: rgb(var(--text-1)) !important; color: rgb(var(--text-1)) !important; transition: transform 0.15s var(--ease); }
+.entry-dropdown:hover :is(svg, path) { transform: translateY(5px) !important; }
 .entry-dropdown .svg-inline--fa.fa-w-10 { width: 0.625em; height: auto; margin: -1px 0 1px; }
 
 /*------------------------ STATS TAB ------------------------*/

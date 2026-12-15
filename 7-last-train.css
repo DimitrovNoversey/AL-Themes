@@ -8,8 +8,7 @@
     below. Colours are "r, g, b" so they can be used with any opacity.      */
 
 /*------------------------ IMPORTS (self-hosted in this repo) ------------------------*/
-/* Pinned to the commit that holds the imports, so jsDelivr never serves a stale or missing copy.
-   After changing anything in imports/, put the new commit hash here. */
+/* pinned to a commit: update the hash after changing imports/ */
 @import url("https://cdn.jsdelivr.net/gh/DimitrovNoversey/AL-Themes@e01a999586a9aa7d6b9e38467aee99b9c34c1c3f/imports/mulish.css");
 @import url("https://cdn.jsdelivr.net/gh/DimitrovNoversey/AL-Themes@e01a999586a9aa7d6b9e38467aee99b9c34c1c3f/imports/border-radius-styling-1.0.6.css");
 @import url("https://cdn.jsdelivr.net/gh/DimitrovNoversey/AL-Themes@e01a999586a9aa7d6b9e38467aee99b9c34c1c3f/imports/social.css");
@@ -83,7 +82,7 @@
     --line: rgba(var(--accent), 0.2);
     --line-strong: rgba(var(--accent), 0.55);
     --line-bar: rgba(var(--accent), 0.16);   /* outline of the navbar, tabs and panel */
-    --seam: color-mix(in srgb, rgb(var(--accent)) 14%, rgb(20, 23, 22));   /* solid line between tabs and panel */
+    --seam: color-mix(in srgb, rgb(var(--accent)) 14%, rgb(20, 23, 22));   /* line between tabs and panel */
 
     /* Layout */
     --page-width: 1140px;
@@ -103,7 +102,7 @@
     --social-cols: 9;                  /* avatars per row on the social tab */
     --review-cols: 3;                  /* review cards per row on the reviews tab */
 
-    /* stats tab pie charts, largest slice first: sage tones, light to dark */
+    /* stats pie charts, largest slice first */
     --chart-1: rgb(var(--accent));
     --chart-2: color-mix(in srgb, rgb(var(--accent)) 78%, rgb(16, 18, 17));
     --chart-3: color-mix(in srgb, rgb(var(--accent)) 60%, rgb(16, 18, 17));
@@ -111,14 +110,14 @@
     --chart-5: color-mix(in srgb, rgb(var(--accent)) 33%, rgb(16, 18, 17));
     --chart-6: color-mix(in srgb, rgb(var(--accent)) 24%, rgb(16, 18, 17));
     --chart-guides: repeating-linear-gradient(180deg, rgba(var(--accent), 0.07) 0 1px, transparent 1px 35px);
-    --chart-top: 31px;                 /* room above the charts (for the top numbers): with the heading's 4px gap, the heading line sits one guide step (35px) above the first guide */
+    --chart-top: 31px;                 /* space above the stats charts */
     --bar-gap: 34px;                   /* space between bars in the stats bar charts */
     --pop-scale: 1.12;
     --pop-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
-    --row-hover-bg: color-mix(in srgb, rgb(var(--accent)) 45%, rgb(16, 18, 17));   /* list rows on hover: solid; raise 45% for lighter */
+    --row-hover-bg: color-mix(in srgb, rgb(var(--accent)) 45%, rgb(16, 18, 17));   /* list rows on hover */
     --row-pop-scale: 1.025;
-    --cover-z: 9999;   /* stacking level of the big list hover cover */
-    --modal-dim: 0.55;   /* how dark the page gets behind the list editor and other pop-ups */
+    --cover-z: 9999;   /* stacking level of the list hover cover */
+    --modal-dim: 0.55;   /* page dim behind pop-ups */
 
     /* Motion */
     --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -174,9 +173,7 @@ body {
 
 * { scrollbar-width: none; }
 
-/* Mulish wins everywhere, also over AniList's own font rules (buttons, form fields, list editor).
-   :where keeps this at zero specificity, so AniList's !important icon font (el-icon-*) still wins;
-   code blocks keep their monospace */
+/* font everywhere, except icons and code */
 :where(*:not(code, pre, kbd, samp, pre *)) { font-family: var(--font) !important; }
 
 *::selection {
@@ -184,7 +181,7 @@ body {
     color: rgb(var(--text-1));
 }
 
-/* lowercase the interface, not what people write */
+/* lowercase interface */
 :is(.nav, #nav .links, .nav-wrap, .details, .stats-wrap, .section-header, .filters, .filter-group,
     .title > :not(.notes), .list-head > div, .score, .progress, .status, .format, .genres,
     .favourites-wrap, .follower-badge, .nav-btn, .action.has-label, .actions, .switch, .options > .option,
@@ -284,7 +281,7 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
 
 #nav.nav:not(:has(.quick-search.visible)) { backdrop-filter: blur(var(--blur)); }
 
-/* at the top of the page: no box, just the links over the art */
+/* navbar at the top of the page */
 #nav.nav.transparent {
     background: transparent !important;
     border-color: transparent;
@@ -335,18 +332,17 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
 
 .header-wrap > .nav-wrap {
     max-width: var(--page-width);
-    margin: 0 auto -1px;   /* overlap the panel by 1px so no sliver of background shows between them */
+    margin: 0 auto -1px;
     background: rgba(var(--surface-bar)) !important;
     border: 1px solid var(--line-bar);
     border-bottom: 0;
     border-radius: var(--border-radius) var(--border-radius) 0 0;
     position: relative;
-    z-index: 1;   /* lets the tab dash sit on top of the panel's seam */
+    z-index: 1;
     backdrop-filter: blur(var(--blur));
 }
 
-/* solid seam drawn over the join: where the two blurred layers meet, the GPU can let a bright sliver
-   of the art through, so this covers it instead of relying on the edges lining up */
+/* seam between tabs and panel */
 .header-wrap > .nav-wrap::after {
     content: "";
     position: absolute;
@@ -388,12 +384,12 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
 .nav-wrap .nav > .link[href$="/social"]::before    { content: var(--tab-social); }
 .nav-wrap .nav > .link[href$="/reviews"]::before   { content: var(--tab-reviews); }
 
-/* short rounded dash over the seam between tabs and panel: a little on hover, full on the current tab */
+/* tab marker */
 .nav-wrap .nav > .link::after {
     content: "";
     position: absolute;
     left: 50%;
-    bottom: -1px;   /* drawn over the seam */
+    bottom: -1px;
     z-index: 1;
     width: 0;
     height: 2px;
@@ -410,12 +406,11 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
     padding: 30px !important;
     background: rgba(var(--surface-panel)) !important;
     border: 1px solid var(--line-bar);
-    border-top-color: rgba(var(--accent), 0.1);   /* faint seam under the tabs */
+    border-top-color: rgba(var(--accent), 0.1);
     border-radius: 0 0 var(--border-radius) var(--border-radius);
 }
 
-/* the blur sits on a layer behind the panel, not on the panel itself: a backdrop-filter on the panel
-   would trap the list editor and other pop-ups inside it, so it used to be off on pages that have them */
+/* panel blur */
 .user .content.container { position: relative; }
 .user .content.container::before {
     content: "";
@@ -427,7 +422,7 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
     pointer-events: none;
 }
 
-/* every card in the panel gets the same hairline, brighter on hover */
+/* card outlines */
 :is(.overview .content-wrap, .activity-entry > .wrap, .activity-replies > .reply, .activity-feed-wrap > .activity-edit,
     .list-section, .stats .stat-card, .review-card, .thread-card, .comment-wrap, .follow-card) {
     border: 1px solid var(--line) !important;
@@ -454,8 +449,7 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
     grid-column-gap: var(--col-gap) !important;
 }
 
-/* left column keeps AniList's order: about -> history -> widgets -> favourites,
-   stacked with one even gap instead of AniList's mixed 25/30px margins */
+/* left column */
 .overview > .section:first-child {
     display: flex;
     flex-direction: column;
@@ -472,7 +466,7 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
 }
 
 .about > .content-wrap { scrollbar-width: none; padding-block: 24px 22px !important; }
-/* bio: drop the empty paragraphs (hidden links, blank lines) so the padding is even on all four sides */
+/* bio */
 .about .markdown p:is(:empty, :has(> a:only-child:empty)) { display: none; }
 .about .markdown > :first-child { margin-top: 0 !important; }
 .about .markdown > :last-child { margin-bottom: 0 !important; }
@@ -534,7 +528,7 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
     box-shadow: none !important;
 }
 
-/* favourites tab: each type is a card, covers fill the row, studios as pills */
+/* favourites tab */
 .favourites > .favourites:not(.preview) {
     margin: 0 0 var(--stack-gap) !important;
     padding: 16px 18px 18px;
@@ -627,7 +621,7 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
     border-color: var(--line-strong);
 }
 
-/* hover label (AniList's own tooltip) */
+/* hover label */
 .tooltip,
 .tooltip .title {
     background: rgb(var(--surface-solid)) !important;
@@ -640,7 +634,7 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5) !important;
 }
 
-/* activity history: amount first and big, date behind a divider */
+/* activity history tooltip */
 .tooltip:has(.circle) {
     display: flex !important;
     align-items: center;
@@ -667,7 +661,6 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
     border-radius: 50%;
 }
 
-/* the radius import rounds .tooltip .title with a strong selector; outrank it so the divider stays straight */
 body:has(.content) .tooltip.tooltip:has(.circle) .title.title { border-radius: 0 !important; }
 
 .tooltip:has(.circle) .title {
@@ -707,7 +700,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     background: var(--spotify-hover) center / cover no-repeat, rgba(var(--surface-card)) !important;
 }
 
-/* discord: header + box drawn by the same .desktop */
+/* discord */
 .overview .desktop:has(> .genre-overview)::before {
     order: 3;
     content: var(--label-discord);
@@ -727,8 +720,6 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     background: rgba(var(--surface-card)) var(--discord-widget) center / auto var(--discord-img-h) no-repeat;
 }
 
-/* the block itself ignores the mouse, only its header/boxes react,
-   so the gap between spotify and discord is dead space */
 .overview .desktop:has(> .genre-overview) { pointer-events: none; }
 .overview .desktop:has(> .genre-overview) > *,
 .overview .desktop:has(> .genre-overview)::before,
@@ -817,18 +808,16 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 .user.user-page-unscoped .progress .bar { background: rgb(var(--accent)) !important; }
 
 /*------------------------ ACTIVITY FEED ------------------------*/
-/* one full-width column; minmax(0) stops wide activities stretching past the panel edge */
 .activity-feed { grid-template-columns: minmax(0, 1fr) !important; }
 
 .activity-feed .activity-entry {
     grid-column: 1 / -1 !important;
-    margin-bottom: 8px !important;   /* same gap as between replies */
+    margin-bottom: 8px !important;
 }
 
-/* activities use the replies' smaller corner; everything inside that reads --border-radius follows */
 .activity-entry > .wrap { --border-radius: var(--radius-sm); }
 
-/* load more: same 8px under the last activity (cancels the wrap's grid gap and AniList's 20px) */
+/* load more */
 .activity-feed-wrap > .scroller { margin-top: -12px !important; }
 .activity-feed-wrap > .scroller .load-more { margin-top: 0 !important; }
 .load-more {
@@ -840,7 +829,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 .load-more:hover { color: rgb(var(--text-1)) !important; border-color: var(--line-strong); background: color-mix(in srgb, rgb(var(--accent)) 10%, rgba(var(--surface-card))) !important; }
 
 .activity-entry > .wrap,
-.user-comments > .wrap > .comment-wrap {   /* forum comments on the social tab behave like activities */
+.user-comments > .wrap > .comment-wrap {   /* forum comments on the social tab */
     position: relative;
     transition: transform var(--t-fast) var(--ease), border-color var(--t-fast), box-shadow var(--t-fast), background var(--t-fast) !important;
 }
@@ -852,21 +841,20 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     background: color-mix(in srgb, rgb(var(--accent)) 10%, rgba(var(--surface-card))) !important;
 }
 
-/* the real border gets clipped on the right on the live page, so the ring below draws the outline instead */
 .activity-entry > .wrap.wrap,
 .user-comments > .wrap > .comment-wrap.comment-wrap {
     border-color: transparent !important;
     background-clip: padding-box !important;
 }
 
-/* outline ring drawn on top of the cover and dropdown bar, inside the edge so it can't get clipped */
+/* outline ring */
 .activity-entry > .wrap::after,
 .user-comments > .wrap > .comment-wrap::after {
     content: "";
     position: absolute;
     inset: 0;
     z-index: 5;
-    border-radius: calc(var(--border-radius) - 1px);   /* same curve the cover/bar get clipped to */
+    border-radius: calc(var(--border-radius) - 1px);
     box-shadow: inset 0 0 0 1px var(--line);
     pointer-events: none;
     transition: box-shadow var(--t-fast);
@@ -880,9 +868,8 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     transition: filter var(--t-fast);
 }
 
-/* no cover scaling: it would grow past the dropdown bar on top of it */
 .activity-entry > .wrap:hover .cover { filter: brightness(100%); }
-/* donator / private badges: hairline pills; custom donator colours still come through */
+/* donator / private badges */
 .activity-entry .header .donator-badge {
     align-self: center;
     margin-left: 10px;
@@ -897,26 +884,26 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 .activity-entry .header .donator-badge.has-label { color: rgb(var(--text-3)); border-style: dashed; }
 .activity-entry .header .donator-badge svg { width: 11px; margin-right: 3px; }
 
-/* replies: a thread rail hanging off the activity, one dot per reply, no cards */
+/* replies */
 .activity-replies {
     display: flex;
     flex-direction: column;
     gap: 8px;
     margin: 6px 0 0 20px !important;
-    padding: 0 0 0 26px !important;   /* dots sit inside the box, so the open animation's clip doesn't cut them */
+    padding: 0 0 0 26px !important;
 }
 
 .activity-replies > .scroller:not(:has(*)),
 .activity-replies > .scroller:not(:has(> :not([slot="spinner"]))) { display: none; }
 
-/* AniList's emoji spinner (replies loading, load more) */
+/* hide AniList's loading spinner */
 .scroller > [slot="spinner"], .emoji-spinner { display: none !important; }
 
 .activity-replies > .reply.reply {
     position: relative;
     margin: 0 !important;
     padding: 14px 12px !important;
-    background: rgba(var(--surface-card)) !important;   /* each reply its own darker block on the rail */
+    background: rgba(var(--surface-card)) !important;
     border: 0 !important;
     border-radius: var(--radius-sm) !important;
     box-shadow: inset 0 0 0 1px rgba(var(--accent), 0.1);
@@ -930,7 +917,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     position: absolute;
     z-index: 1;
     left: -23px;
-    top: 27px;   /* on the rail, level with the avatar's middle */
+    top: 27px;
     width: 7px;
     height: 7px;
     border-radius: 50%;
@@ -940,12 +927,12 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 }
 
 .activity-replies > .reply:hover::before { background: rgb(var(--accent)); box-shadow: 0 0 0 3px rgb(var(--surface-solid)), 0 0 8px rgb(var(--accent)); }
-.activity-replies .reply-markdown { padding-left: 40px; margin-top: 6px; }   /* lines up with the name */
+.activity-replies .reply-markdown { padding-left: 40px; margin-top: 6px; }
 .activity-replies .reply-markdown .markdown > :last-child { margin-bottom: 0 !important; }
-.activity-replies .reply-markdown .markdown > p:first-child { margin-top: 0 !important; }   /* plain text starts right under the name; headings keep their own space */
+.activity-replies .reply-markdown .markdown > p:first-child { margin-top: 0 !important; }
 .activity-replies > .activity-edit { position: relative; overflow: visible !important; margin: 0 0 4px !important; border: 1px solid var(--line); }
 
-/* the rail: one segment per reply (covering the gap above it), then an elbow that turns into the composer */
+/* reply rail */
 .activity-replies > .reply::after {
     content: "";
     position: absolute;
@@ -962,22 +949,21 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 .activity-replies > .activity-edit::before {
     content: "";
     position: absolute;
-    left: -21px;    /* composer has a 1px border, so this lands on the rail */
+    left: -21px;
     top: -9px;
     width: 20px;
-    height: 32px;   /* elbow meets the composer at its first row */
+    height: 32px;
     border-left: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
     border-bottom-left-radius: 12px;
     pointer-events: none;
 }
 
-/* name and title sit tight together beside the avatar */
 .reply > .header > .name { height: auto !important; }
 .reply > .header > .name::after { margin-top: 1px; }
 .activity-entry .time .action.active { color: rgb(var(--accent)); }
 
-/* filter pills + composer above them */
+/* filter pills */
 .activity-feed-wrap {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr);
@@ -1024,7 +1010,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     border-color: var(--line-strong);
 }
 
-/* composer (status and reply): toolbar row, textarea, labelled preview strip, actions */
+/* composer */
 :is(.activity-feed-wrap, .reply-wrap) .activity-edit {
     margin: 0 !important;
     padding: 0 !important;
@@ -1075,7 +1061,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 
 :is(.activity-feed-wrap, .reply-wrap) .activity-edit .el-textarea__inner::placeholder { color: rgb(var(--text-3)); }
 
-/* preview: a strip under a dashed line instead of a card in a card */
+/* preview */
 :is(.activity-feed-wrap, .reply-wrap) .activity-edit :is(.activity-entry.preview, .reply.preview).preview {
     position: relative;
     margin: 0 !important;
@@ -1095,7 +1081,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     font-size: 1.2rem;
     font-weight: 700;
     line-height: 1.4;
-    letter-spacing: 0.02em;   /* wide tracking made the small label look flattened */
+    letter-spacing: 0.02em;
     color: rgb(var(--text-3));
 }
 
@@ -1104,7 +1090,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 .activity-edit .activity-entry.preview .header .avatar { width: 34px !important; height: 34px !important; border-radius: 50% !important; }
 .activity-edit .activity-entry.preview .header > .name { height: auto !important; }
 .activity-edit .activity-entry.preview .header > .name::after { margin-top: 1px; }
-.activity-edit .reply.preview .reply-markdown { padding-left: 40px !important; }   /* same indent as posted replies */
+.activity-edit .reply.preview .reply-markdown { padding-left: 40px !important; }
 .activity-edit .activity-entry.preview :is(.wrap, .text) { margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; transform: none !important; }
 .activity-edit .activity-entry.preview > .wrap::after { display: none !important; }
 .activity-edit .preview :is(.markdown, .reply-markdown) { margin: 0 !important; padding: 0 !important; }
@@ -1120,7 +1106,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     border-top: 1px solid var(--line);
 }
 
-/* buttons: hairline pills like the feed filters; post carries the sage tint */
+/* buttons */
 :is(.activity-feed-wrap, .reply-wrap) .activity-edit > .actions .button {
     min-width: 86px;
     justify-content: center;
@@ -1213,13 +1199,11 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     box-shadow: 0 0 5px rgb(var(--accent));
 }
 
-/* rows lift, AniList's big hover cover pops in beside the row */
+/* list rows */
 .medialist:is(.list, .compact) .entry {
     transition: transform var(--t-fast) var(--ease), box-shadow var(--t-fast), background var(--t-fast);
 }
 
-/* the load-in animation makes each list section its own layer, so lift the hovered one
-   above script-added overlays; raise --cover-z if something still covers the big cover */
 .medialist .list-section:has(.entry:hover) { position: relative; z-index: var(--cover-z); }
 
 .medialist:is(.list, .compact) .entry:hover {
@@ -1233,8 +1217,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 
 .medialist:is(.list, .compact) .entry:hover > * { background: transparent !important; }
 
-/* pop-ups always stack above the lifted row: overlay, then the dialog (list editor), then its dropdowns,
-   date pickers and tooltips. AniList sets these levels inline at ~2000, below --cover-z */
+/* pop-ups above the hovered row */
 .v-modal { z-index: calc(var(--cover-z) + 1) !important; }
 .el-dialog__wrapper, .el-message-box__wrapper { z-index: calc(var(--cover-z) + 2) !important; }
 .el-popper, .el-select-dropdown, .el-picker-panel, .el-dropdown-menu, .el-tooltip__popper { z-index: calc(var(--cover-z) + 3) !important; }
@@ -1252,7 +1235,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     from { opacity: 0; transform: scale(0.85); }
 }
 
-/* sidebar list counts: "all" big, the rest as single lines */
+/* sidebar list counts */
 .medialist .filters > .filter-group:first-child {
     display: flex;
     flex-direction: column;
@@ -1296,7 +1279,6 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 .medialist .filters > .filter-group:first-child > span.active { background: rgba(var(--accent), 0.16) !important; }
 .medialist .filters > .filter-group:first-child > span.active .count { color: rgb(var(--text-1)); }
 
-/* the first entry ("all") is the big number, label right behind it */
 .medialist .filters > .filter-group:first-child > .group-header + span {
     align-items: baseline;
     gap: 10px;
@@ -1314,7 +1296,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     color: rgb(var(--text-1));
 }
 
-/* the other filter groups: same card, hairline inputs */
+/* filters */
 .medialist .filters > .filter-group:not(:first-child) {
     display: flex;
     flex-direction: column;
@@ -1362,7 +1344,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 }
 .medialist .filters .group-header .el-icon-circle-close { color: rgb(var(--text-3)); }
 
-/* grid view: same pop as the overview favourites */
+/* grid view */
 .medialist.cards .list-section { background: none !important; border: 0 !important; }
 .medialist.cards .list-section .list-entries { grid-template-columns: repeat(auto-fill, 140px); }
 .medialist.cards .entry-card .title { color: rgb(var(--text-1)); }
@@ -1388,7 +1370,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     transition: height 0.15s var(--ease), background 0.15s;
 }
 
-.entry-dropdown.entry-dropdown:hover {   /* doubled class beats AniList's scale(1.1) hover */
+.entry-dropdown.entry-dropdown:hover {
     height: 25px !important;
     transform: none !important;
     background: rgba(var(--surface-solid), 0.85) !important;
@@ -1401,7 +1383,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 .entry-dropdown .svg-inline--fa.fa-w-10 { width: 0.625em; height: auto; margin: -1px 0 1px; }
 
 /*------------------------ STATS TAB ------------------------*/
-/* highlights: first one big, the other five as single lines behind a divider */
+/* highlights */
 .stats-wrap .highlights {
     display: grid !important;
     grid-template-columns: auto repeat(3, minmax(0, 1fr)) !important;
@@ -1444,7 +1426,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     color: rgb(var(--text-1)) !important;
 }
 
-/* genre / tag / staff / studio cards: count big, mean score + time as single lines */
+/* genre / tag / staff / studio cards */
 .stat-card .details {
     display: grid !important;
     grid-template-columns: auto minmax(0, 1fr);
@@ -1496,10 +1478,9 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     box-shadow: var(--pop-shadow);
 }
 
-/* sidebar: no cards, a hairline rail with a sage marker on the current page */
+/* sidebar */
 .stats > .filters .filter-wrap { display: flex; flex-direction: column; gap: 0; }
 
-/* (the social tab's sidebar shares these rules) */
 :is(.stats > .filters, .user-social > .filters) .filter-group {
     display: flex;
     flex-direction: column;
@@ -1537,7 +1518,6 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 .user-social > .filters .filter-group > span:hover,
 .stats > .filters :is(.filter-group a, .hohStatsTrigger):hover { color: rgb(var(--text-1)) !important; border-left-color: var(--line-strong); }
 
-/* marker drawn as an inset shadow so the text doesn't shift */
 .user-social > .filters .filter-group > span.active,
 .stats > .filters .filter-group a.router-link-active {
     color: rgb(var(--text-1)) !important;
@@ -1546,7 +1526,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     box-shadow: inset 2px 0 0 rgb(var(--accent));
 }
 
-/* automail's extra links: same rail, dashed and quieter */
+/* automail links */
 .stats > .filters .hohStatsTrigger { border-left-style: dashed; color: rgb(var(--text-3)) !important; }
 
 /* page headers and section headings */
@@ -1558,7 +1538,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     text-transform: lowercase;
 }
 
-/* overview sections: heading + chart share one card */
+/* chart cards */
 .stats-wrap > .overview > section:not(.highlights, .pie-charts) {
     margin-bottom: var(--stack-gap) !important;
     padding: 16px 20px 20px;
@@ -1578,9 +1558,9 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 .stats .stats-wrap section .heading:has(+ :is(.bar-chart-wrap, .draggable)) { margin-bottom: 4px; }
 .stats-wrap section .draggable + .heading { margin-top: 26px; }
 
-/* bars: dim body, bright cap, hairline baseline */
+/* bar charts */
 .stats .bar {
-    width: calc(100% - var(--bar-gap)) !important;   /* same gap in every bar chart, so fewer bars = thicker bars */
+    width: calc(100% - var(--bar-gap)) !important;
     max-width: none !important;
     background: rgba(var(--accent), 0.22) !important;
     border-top: 3px solid rgb(var(--accent));
@@ -1592,7 +1572,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 .stats .bar-wrap:hover .bar { background: rgba(var(--accent), 0.4) !important; }
 .stats .bar-wrap .label { color: rgb(var(--text-2)); fill: rgb(var(--text-2)) !important; }
 
-/* line charts (release year, watch year): glowing line, hollow dots, faint guides */
+/* line charts */
 .stats .line {
     stroke: rgb(var(--accent)) !important;
     stroke-width: 2px !important;
@@ -1611,8 +1591,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 
 .stats .line-chart { overflow: visible; }
 
-/* guides: a line every 35px over the 140px chart (top, three between, baseline). On line charts they sit on the
-   scroller so they scroll with it across its full width; the chart starts --chart-top down */
+/* guide lines */
 .stats .stats-wrap section .horizontal-scroller:has(> .line-chart-wrap) {
     background: var(--chart-guides) 0 var(--chart-top) / 100% 141px repeat-x local !important;
 }
@@ -1621,14 +1600,14 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 .stats .point-label { font-size: 1.15rem; font-weight: 700; fill: rgb(var(--text-3)) !important; }
 .stats .x-axis .label { font-size: 1.15rem; color: rgb(var(--text-3)) !important; fill: rgb(var(--text-3)) !important; }
 
-/* charts wider than the card (release year) scroll sideways: drag, shift + wheel, or the thin scrollbar */
+/* scrolling charts */
 .stats .stats-wrap section .horizontal-scroller {
     overflow-x: auto !important;
     scrollbar-width: thin;
     scrollbar-color: rgba(var(--accent), 0.45) transparent;
 }
 
-/* pie charts: three matching cards, donut, list legend */
+/* pie charts */
 .stats-wrap .pie-charts { gap: var(--stack-gap) !important; margin: 0 0 var(--stack-gap) !important; }
 
 .stats-wrap .pie-chart.vertical-layout {
@@ -1649,10 +1628,10 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     border-bottom: 1px solid var(--line);
 }
 
-/* donut: the pie scaled up with its middle masked out (no colour to match) */
+/* donut */
 .stats-wrap .pie-chart-wrap { display: flex; justify-content: center; padding: 26px 0 30px; background: none !important; }
 
-.stats .stats-wrap svg.pie-chart.pie-chart {   /* outranks the shared card-background rule */
+.stats .stats-wrap svg.pie-chart.pie-chart {
     transform: scale(1.6);
     background: none !important;
     border-radius: 0 !important;
@@ -1668,7 +1647,7 @@ svg.pie-chart path:nth-child(5) { fill: var(--chart-5); }
 svg.pie-chart path:nth-child(n + 6) { fill: var(--chart-6); }
 svg.pie-chart path { stroke: rgb(var(--surface-solid)); stroke-width: 1.5px; }
 
-/* legend: plain rows with a dot, hairline between, big percent */
+/* legend */
 .stats-wrap .pie-chart .label-wrap {
     position: relative;
     display: flex !important;
@@ -1705,15 +1684,15 @@ svg.pie-chart path { stroke: rgb(var(--surface-solid)); stroke-width: 1.5px; }
 .stats-wrap .pie-chart .label { text-transform: lowercase; }
 .stats-wrap .pie-chart .percent { padding: 0 !important; font-size: 1.8rem; font-weight: 800; color: rgb(var(--accent)) !important; background: none !important; }
 
-/* voice actors / studios / staff: cards use the full width */
+/* voice actors / studios / staff */
 .stats-wrap .header { max-width: none !important; }
 .stats-wrap .stat-cards.has-images { max-width: none !important; }
-.stats-wrap .stat-cards { grid-template-columns: minmax(0, 1fr) !important; gap: var(--stack-gap) !important; }   /* one full-width card per row on every tab */
+.stats-wrap .stat-cards { grid-template-columns: minmax(0, 1fr) !important; gap: var(--stack-gap) !important; }
 .stats-wrap .header { margin-bottom: var(--stack-gap) !important; }
 .stats-wrap .header .switch .option { font-size: 1.3rem !important; padding: 4px 12px !important; }
 
 /*------------------------ SOCIAL TAB ------------------------*/
-/* following / followers: avatar grid that fills the row, dim and pop like favourites */
+/* following / followers */
 .user-follow > .wrap {
     grid-template-columns: repeat(var(--social-cols), minmax(0, 1fr)) !important;
     grid-template-rows: none !important;
@@ -1732,7 +1711,7 @@ svg.pie-chart path { stroke: rgb(var(--surface-solid)); stroke-width: 1.5px; }
     height: auto !important;
     position: relative;
     aspect-ratio: 1;
-    background-color: rgba(var(--surface-card));   /* transparent avatars get a backdrop that scales with them */
+    background-color: rgba(var(--surface-card));
     border-radius: var(--radius-sm) !important;
     filter: brightness(var(--fav-page-dim));
     outline: 1px solid transparent;
@@ -1748,11 +1727,10 @@ svg.pie-chart path { stroke: rgb(var(--surface-solid)); stroke-width: 1.5px; }
     outline-color: rgb(var(--accent));
 }
 
-/* name sits on a fade at the bottom instead of darkening the whole picture */
 .user-follow .follow-card .name {
     position: absolute;
     inset: 0;
-    height: auto !important;   /* AniList's height: 100% came out taller than the square live, pushing the name below the clip */
+    height: auto !important;
     display: flex !important;
     align-items: flex-end;
     opacity: 1 !important;
@@ -1766,7 +1744,7 @@ svg.pie-chart path { stroke: rgb(var(--surface-solid)); stroke-width: 1.5px; }
 
 .user-follow .follow-card .unfollow { z-index: 4; border-radius: 50% !important; }
 
-/* forum comments: thread title as a small header above its comment card */
+/* forum comments */
 .user-comments > .wrap > .title {
     display: block !important;
     padding: 0 4px 8px !important;
@@ -1780,11 +1758,11 @@ svg.pie-chart path { stroke: rgb(var(--surface-solid)); stroke-width: 1.5px; }
 .user-comments > .wrap > .comment-wrap { margin: 0 0 var(--stack-gap) !important; padding: 6px 8px !important; background: rgba(var(--surface-card)) !important; }
 .user-comments .comment-wrap .children:empty { display: none; }
 
-/* messages are activity entries; keep them in step with the feed */
+/* messages */
 .user-messages .activity-entry { margin-bottom: var(--stack-gap) !important; }
 
 /*------------------------ REVIEWS TAB ------------------------*/
-/* wide banner cards: dimmed art, summary as the headline, lift and ring on hover like activities */
+/* review cards */
 .user-reviews .review-wrap {
     display: grid !important;
     grid-template-columns: repeat(var(--review-cols), minmax(0, 1fr)) !important;
@@ -1827,7 +1805,7 @@ svg.pie-chart path { stroke: rgb(var(--surface-solid)); stroke-width: 1.5px; }
 
 .user-reviews .review-card .banner {
     height: auto !important;
-    aspect-ratio: 19 / 4;   /* AniList banners are 1900x400, so the whole image shows */
+    aspect-ratio: 19 / 4;
     border-radius: 0 !important;
     background-size: cover;
     background-position: center;
@@ -1883,7 +1861,7 @@ svg.pie-chart path { stroke: rgb(var(--surface-solid)); stroke-width: 1.5px; }
 .el-dropdown-menu:not(.activity-feed-wrap .el-dropdown-menu),
 .el-dropdown-menu__item:not(.activity-feed-wrap .el-dropdown-menu__item),
 .el-message-box,
-.el-dialog,   /* list editor etc.: AniList paints it with the see-through card colour */
+.el-dialog,
 .result-col,
 #nav .dropdown {
     background: rgb(var(--surface-solid)) !important;
@@ -1954,10 +1932,8 @@ svg.pie-chart path { stroke: rgb(var(--surface-solid)); stroke-width: 1.5px; }
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 20px 50px rgba(0, 0, 0, 0.5);
     overflow: hidden;
 }
-/* inner parts clear; :not(.el-dialog) because the sheet itself also carries .list-editor */
 .list-editor-wrap :is(.el-dialog__header, .el-dialog__body, .list-editor, .body):not(.el-dialog) { background: transparent !important; }
-/* dimmed page behind pop-ups, fading in and out. opacity stays non-!important so the fade can animate it;
-   AniList removes the overlay 200ms after it starts closing, so the fade-out fits inside that */
+/* dimmed page behind pop-ups */
 body .v-modal {
     background: #050606 !important;
     opacity: var(--modal-dim);
@@ -1972,7 +1948,7 @@ body .v-modal.v-modal-leave { animation: lt-dim-out 0.2s ease forwards; }
 .list-editor-wrap .el-dialog__close { color: rgb(var(--text-3)) !important; transition: color var(--t-fast); }
 .list-editor-wrap .el-dialog__headerbtn:hover .el-dialog__close { color: rgb(var(--text-1)) !important; }
 
-/* banner fades into the sheet instead of ending in a hard edge */
+/* banner */
 .list-editor-wrap .header { position: relative; }
 .list-editor-wrap .header::before {
     content: "";
@@ -1997,7 +1973,7 @@ body .v-modal.v-modal-leave { animation: lt-dim-out 0.2s ease forwards; }
     color: rgb(var(--accent));
 }
 
-/* heart + save: pills like the reply buttons */
+/* heart + save */
 .list-editor-wrap .favourite {
     display: flex;
     align-items: center;
@@ -2022,7 +1998,7 @@ body .v-modal.v-modal-leave { animation: lt-dim-out 0.2s ease forwards; }
 }
 .list-editor-wrap .save-btn:hover { background: rgba(var(--accent), 0.3) !important; }
 
-/* labels small and dim */
+/* labels */
 .list-editor-wrap .input-title {
     font-size: 1.2rem !important;
     font-weight: 700 !important;
@@ -2054,7 +2030,7 @@ body .v-modal.v-modal-leave { animation: lt-dim-out 0.2s ease forwards; }
 }
 .list-editor-wrap :is(.el-input-number__increase, .el-input-number__decrease):hover { color: rgb(var(--accent)) !important; }
 
-/* checkboxes (private, custom lists) become little toggles */
+/* toggles */
 .list-editor-wrap .el-checkbox__inner {
     width: 30px !important;
     height: 17px !important;
@@ -2082,7 +2058,7 @@ body .v-modal.v-modal-leave { animation: lt-dim-out 0.2s ease forwards; }
 .list-editor-wrap .el-checkbox__input.is-checked .el-checkbox__inner::after { left: 15px !important; background: rgb(var(--text-1)); }
 .list-editor-wrap .el-checkbox__label { color: rgb(var(--text-2)) !important; font-weight: 600; }
 
-/* delete: muted red pill */
+/* delete */
 .list-editor-wrap .delete-btn {
     padding: 7px 16px !important;
     border-radius: 999px !important;
@@ -2117,8 +2093,7 @@ body .v-modal.v-modal-leave { animation: lt-dim-out 0.2s ease forwards; }
 .overview > .section > :nth-child(5), .activity-feed > :nth-child(5) { animation-delay: calc(var(--stagger) * 4); }
 .overview > .section > :nth-child(n + 6), .activity-feed > :nth-child(n + 6) { animation-delay: calc(var(--stagger) * 5); }
 
-/* replies unfold animation: switched off for now (remove the comment markers to bring it back)
- replies unfold out of the activity: the thread grows open, the rail draws down, replies settle in one by one 
+/* replies unfold animation (off: remove the comment markers to turn it on)
 @keyframes lt-thread-open { from { grid-template-rows: 0fr; } to { grid-template-rows: 1fr; } }
 @keyframes lt-thread-clip { 0%, 99% { overflow: hidden; } }
 @keyframes lt-reply-in { from { opacity: 0; transform: translateY(-6px); } }

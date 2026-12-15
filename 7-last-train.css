@@ -96,7 +96,7 @@
     --fav-page-dim: 70%;               /* same, on the favourites tab */
     --fav-page-cols: 10;               /* covers per row on the favourites tab */
     --social-cols: 9;                  /* avatars per row on the social tab */
-    --review-cols: 2;                  /* review cards per row on the reviews tab */
+    --review-cols: 3;                  /* review cards per row on the reviews tab */
 
     /* stats tab pie charts, largest slice first */
     --chart-1: rgb(var(--accent));
@@ -1613,45 +1613,6 @@ svg.pie-chart path { stroke: rgb(var(--surface-solid)); stroke-width: 1.5px; }
     border-radius: 999px;
 }
 
-/* the review itself (/review/…): only applies if your CSS loader also runs off the profile */
-.review > .container > .body {
-    background: rgba(var(--surface-panel)) !important;
-    backdrop-filter: blur(var(--blur));
-    border: 1px solid var(--line);
-    border-radius: var(--border-radius) !important;
-}
-
-.review .markdown { color: rgb(var(--text-2)); line-height: 1.75; }
-.review .banner .title { font-weight: 800 !important; font-size: 3.4rem !important; color: rgb(var(--text-1)) !important; }
-.review .banner .author { color: rgb(var(--accent)) !important; font-style: normal !important; }
-
-.review .score.score {
-    background: rgb(var(--surface-solid)) !important;   /* straddles the card edge, so it needs a solid fill */
-    color: rgb(var(--accent)) !important;
-    font-weight: 800;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--border-radius) !important;
-}
-
-.review .score .total { color: rgb(var(--text-3)); }
-
-.review > .container > .rating {
-    background: rgba(var(--surface-card)) !important;
-    border: 1px solid var(--line);
-    border-radius: var(--border-radius) !important;
-    color: rgb(var(--text-3));
-}
-
-.review .rating .icon {
-    background: rgba(var(--surface-sunk)) !important;
-    color: rgb(var(--text-3)) !important;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm) !important;
-    transition: color var(--t-fast), border-color var(--t-fast);
-}
-
-.review .rating .icon:hover,
-.review .rating .icon.active { color: rgb(var(--accent)) !important; border-color: var(--line-strong); }
 
 /*------------------------ DROPDOWNS, POPUPS, MISC ------------------------*/
 .el-select-dropdown,

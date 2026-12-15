@@ -1,0 +1,139 @@
+/*======================== LIST EDITOR · A SOLID CARD ========================*/
+/* Paste at the very END of 7-last-train.css: it only overrides. */
+
+/* the sheet */
+.list-editor-wrap .el-dialog {
+    background: rgb(var(--surface-solid)) !important;
+    border: 1px solid var(--line);
+    border-radius: var(--border-radius) !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+}
+.list-editor-wrap :is(.el-dialog__header, .el-dialog__body, .list-editor, .body) { background: transparent !important; }
+.v-modal { background: #050606 !important; opacity: 0.7 !important; }
+
+.list-editor-wrap .el-dialog__headerbtn { z-index: 2; }
+.list-editor-wrap .el-dialog__close { color: rgb(var(--text-3)) !important; transition: color var(--t-fast); }
+.list-editor-wrap .el-dialog__headerbtn:hover .el-dialog__close { color: rgb(var(--text-1)) !important; }
+
+/* banner fades into the sheet instead of ending in a hard edge */
+.list-editor-wrap .header { position: relative; }
+.list-editor-wrap .header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 30%, rgb(var(--surface-solid)) 100%);
+    pointer-events: none;
+}
+.list-editor-wrap .header > * { position: relative; z-index: 1; }
+
+.list-editor-wrap .cover {
+    border-radius: var(--radius-sm) !important;
+    box-shadow: 0 0 0 1px var(--line-strong), 0 10px 24px rgba(0, 0, 0, 0.5);
+}
+.list-editor-wrap .header .title { font-size: 2rem; font-weight: 800; color: rgb(var(--text-1)); }
+.list-editor-wrap .header .title::before {
+    content: "editing";
+    display: block;
+    margin-bottom: 4px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: rgb(var(--accent));
+}
+
+/* heart + save: pills like the reply buttons */
+.list-editor-wrap .favourite {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px !important;
+    background: transparent !important;
+    border: 1px solid rgba(var(--accent), 0.3);
+    color: rgb(var(--accent)) !important;
+    transition: background var(--t-fast), border-color var(--t-fast);
+}
+.list-editor-wrap .favourite:hover { background: rgba(var(--accent), 0.14) !important; border-color: var(--line-strong); }
+.list-editor-wrap .save-btn {
+    padding: 9px 22px !important;
+    border-radius: 999px !important;
+    background: rgba(var(--accent), 0.14) !important;
+    border: 1px solid var(--line-strong);
+    color: rgb(var(--text-1)) !important;
+    font-weight: 700;
+    transition: background var(--t-fast);
+}
+.list-editor-wrap .save-btn:hover { background: rgba(var(--accent), 0.3) !important; }
+
+/* labels small and dim */
+.list-editor-wrap .input-title {
+    font-size: 1.2rem !important;
+    font-weight: 700 !important;
+    color: rgb(var(--text-3)) !important;
+    letter-spacing: 0.02em;
+}
+
+/* fields */
+.list-editor-wrap :is(.el-input__inner, .el-textarea__inner) {
+    background: rgba(10, 10, 10, 0.35) !important;
+    border: 1px solid var(--line) !important;
+    border-radius: var(--radius-sm) !important;
+    color: rgb(var(--text-1)) !important;
+    font-weight: 600;
+    box-shadow: none !important;
+    transition: border-color var(--t-fast), box-shadow var(--t-fast);
+}
+.list-editor-wrap :is(.el-input__inner, .el-textarea__inner):hover { border-color: var(--line-strong) !important; }
+.list-editor-wrap :is(.el-input__inner, .el-textarea__inner):focus {
+    border-color: rgb(var(--accent)) !important;
+    box-shadow: 0 0 0 3px rgba(var(--accent), 0.15) !important;
+}
+.list-editor-wrap :is(.el-input__icon, .el-select__caret, .el-input__prefix, .el-input__suffix) { color: rgb(var(--text-3)) !important; }
+.list-editor-wrap :is(.el-input-number__increase, .el-input-number__decrease) {
+    background: transparent !important;
+    border: 0 !important;
+    color: rgb(var(--text-3)) !important;
+    transition: color var(--t-fast);
+}
+.list-editor-wrap :is(.el-input-number__increase, .el-input-number__decrease):hover { color: rgb(var(--accent)) !important; }
+
+/* checkboxes (private, custom lists) become little toggles */
+.list-editor-wrap .el-checkbox__inner {
+    width: 30px !important;
+    height: 17px !important;
+    border-radius: 999px !important;
+    background: rgba(var(--accent), 0.12) !important;
+    border: 1px solid var(--line) !important;
+    transition: background var(--t-fast), border-color var(--t-fast);
+}
+.list-editor-wrap .el-checkbox__inner::after {
+    content: "" !important;
+    left: 2px !important;
+    top: 2px !important;
+    width: 11px !important;
+    height: 11px !important;
+    border: 0 !important;
+    border-radius: 50%;
+    background: rgb(var(--text-3));
+    transform: none !important;
+    transition: left var(--t-fast) var(--ease), background var(--t-fast) !important;
+}
+.list-editor-wrap .el-checkbox__input.is-checked .el-checkbox__inner {
+    background: rgba(var(--accent), 0.35) !important;
+    border-color: rgb(var(--accent)) !important;
+}
+.list-editor-wrap .el-checkbox__input.is-checked .el-checkbox__inner::after { left: 15px !important; background: rgb(var(--text-1)); }
+.list-editor-wrap .el-checkbox__label { color: rgb(var(--text-2)) !important; font-weight: 600; }
+
+/* delete: muted red pill */
+.list-editor-wrap .delete-btn {
+    padding: 7px 16px !important;
+    border-radius: 999px !important;
+    background: transparent !important;
+    border: 1px solid rgba(200, 138, 138, 0.3);
+    color: rgb(200, 138, 138) !important;
+    font-weight: 700;
+    transition: background var(--t-fast), border-color var(--t-fast);
+}
+.list-editor-wrap .delete-btn:hover { background: rgba(200, 138, 138, 0.12) !important; border-color: rgba(200, 138, 138, 0.6); }

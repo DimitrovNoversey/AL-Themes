@@ -1918,7 +1918,17 @@ svg.pie-chart path { stroke: rgb(var(--surface-solid)); stroke-width: 1.5px; }
 }
 /* inner parts clear; :not(.el-dialog) because the sheet itself also carries .list-editor */
 .list-editor-wrap :is(.el-dialog__header, .el-dialog__body, .list-editor, .body):not(.el-dialog) { background: transparent !important; }
-.v-modal { background: #050606 !important; opacity: var(--modal-dim) !important; }
+/* dimmed page behind pop-ups, fading in and out. opacity stays non-!important so the fade can animate it;
+   AniList removes the overlay 200ms after it starts closing, so the fade-out fits inside that */
+body .v-modal {
+    background: #050606 !important;
+    opacity: var(--modal-dim);
+    animation: lt-dim-in 0.25s var(--ease);
+}
+body .v-modal.v-modal-leave { animation: lt-dim-out 0.2s ease forwards; }
+
+@keyframes lt-dim-in { from { opacity: 0; } }
+@keyframes lt-dim-out { to { opacity: 0; } }
 
 .list-editor-wrap .el-dialog__headerbtn { z-index: 2; }
 .list-editor-wrap .el-dialog__close { color: rgb(var(--text-3)) !important; transition: color var(--t-fast); }

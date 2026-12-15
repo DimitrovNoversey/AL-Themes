@@ -837,7 +837,6 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     gap: 8px;
     margin: 6px 0 0 26px !important;
     padding: 0 0 0 20px !important;
-    border-left: 1px solid var(--line);
 }
 
 .activity-replies > .scroller:not(:has(*)) { display: none; }
@@ -858,8 +857,9 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 .activity-replies > .reply::before {
     content: "";
     position: absolute;
-    left: -24px;
-    top: 27px;   /* rail sits 20px left of the block */   /* level with the avatar's middle */
+    z-index: 1;
+    left: -23px;
+    top: 27px;   /* on the rail, level with the avatar's middle */
     width: 7px;
     height: 7px;
     border-radius: 50%;
@@ -869,9 +869,40 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 }
 
 .activity-replies > .reply:hover::before { background: rgb(var(--accent)); box-shadow: 0 0 0 3px rgb(var(--surface-solid)), 0 0 8px rgb(var(--accent)); }
-.activity-replies .reply-markdown { padding-left: 40px; margin-top: 2px; }   /* lines up with the name */
+.activity-replies .reply-markdown { padding-left: 40px; margin-top: 10px; }   /* lines up with the name */
 .activity-replies .reply-markdown .markdown > :last-child { margin-bottom: 0 !important; }
-.activity-replies > .activity-edit { margin: 0 0 4px !important; border: 1px solid var(--line); }
+.activity-replies > .activity-edit { position: relative; overflow: visible !important; margin: 0 0 4px !important; border: 1px solid var(--line); }
+
+/* the rail: one segment per reply (covering the gap above it), then an elbow that turns into the composer */
+.activity-replies > .reply::after {
+    content: "";
+    position: absolute;
+    left: -20px;
+    top: -8px;
+    bottom: 0;
+    width: 1px;
+    background: var(--line);
+    pointer-events: none;
+}
+
+.activity-replies > .reply:first-child::after { top: -6px; }
+
+.activity-replies > .activity-edit::before {
+    content: "";
+    position: absolute;
+    left: -21px;    /* composer has a 1px border, so this lands on the rail */
+    top: -9px;
+    width: 20px;
+    height: 32px;   /* elbow meets the composer at its first row */
+    border-left: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    border-bottom-left-radius: 12px;
+    pointer-events: none;
+}
+
+/* name and title sit tight together beside the avatar */
+.reply > .header > .name { height: auto !important; }
+.reply > .header > .name::after { margin-top: 1px; }
 .activity-entry .time .action.active { color: rgb(var(--accent)); }
 
 /* filter pills + composer above them */

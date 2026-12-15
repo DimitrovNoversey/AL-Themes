@@ -115,6 +115,7 @@
     /* Motion */
     --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
     --t-fast: 0.2s;
+    --t-thread: 0.4s;                  /* replies unfolding */
     --t-load: 0.45s;
     --load-shift: 12px;
     --stagger: 60ms;
@@ -1863,6 +1864,26 @@ svg.pie-chart path { stroke: rgb(var(--surface-solid)); stroke-width: 1.5px; }
 .overview > .section > :nth-child(4), .activity-feed > :nth-child(4) { animation-delay: calc(var(--stagger) * 3); }
 .overview > .section > :nth-child(5), .activity-feed > :nth-child(5) { animation-delay: calc(var(--stagger) * 4); }
 .overview > .section > :nth-child(n + 6), .activity-feed > :nth-child(n + 6) { animation-delay: calc(var(--stagger) * 5); }
+
+/* replies unfold out of the activity: the thread grows open, the rail draws down, replies settle in one by one */
+@keyframes lt-thread-open { from { grid-template-rows: 0fr; } to { grid-template-rows: 1fr; } }
+@keyframes lt-thread-clip { 0%, 99% { overflow: hidden; } }
+@keyframes lt-reply-in { from { opacity: 0; transform: translateY(-6px); } }
+@keyframes lt-rail-draw { from { transform: scaleY(0); } }
+
+.reply-wrap:has(> .activity-replies > .reply) {
+    display: grid;
+    grid-template-rows: 1fr;
+    animation: lt-thread-open var(--t-thread) var(--ease);
+}
+
+.reply-wrap > .activity-replies { min-height: 0; animation: lt-thread-clip var(--t-thread) linear; }
+.activity-replies > :is(.reply, .activity-edit) { animation: lt-reply-in var(--t-thread) var(--ease) backwards; }
+.activity-replies > .reply::after { transform-origin: top; animation: lt-rail-draw var(--t-thread) var(--ease) backwards; }
+.activity-replies > :nth-child(2) { animation-delay: 50ms; }
+.activity-replies > :nth-child(3) { animation-delay: 100ms; }
+.activity-replies > :nth-child(4) { animation-delay: 150ms; }
+.activity-replies > :nth-child(n + 5) { animation-delay: 200ms; }
 
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {

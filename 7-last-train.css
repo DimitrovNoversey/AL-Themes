@@ -408,7 +408,18 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
     border-radius: 0 0 var(--border-radius) var(--border-radius);
 }
 
-.user .content.container:not(:has(.el-dialog__wrapper)) { backdrop-filter: blur(var(--blur)); }
+/* the blur sits on a layer behind the panel, not on the panel itself: a backdrop-filter on the panel
+   would trap the list editor and other pop-ups inside it, so it used to be off on pages that have them */
+.user .content.container { position: relative; }
+.user .content.container::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border-radius: inherit;
+    backdrop-filter: blur(var(--blur));
+    pointer-events: none;
+}
 
 /* every card in the panel gets the same hairline, brighter on hover */
 :is(.overview .content-wrap, .activity-entry > .wrap, .activity-replies > .reply, .activity-feed-wrap > .activity-edit,

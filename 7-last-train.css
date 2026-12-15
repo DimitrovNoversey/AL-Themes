@@ -915,8 +915,8 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 .medialist .filters > .filter-group:first-child {
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    padding: 20px 22px;
+    gap: 2px;
+    padding: 16px 16px;
     background: rgba(var(--surface-card));
     border: 1px solid var(--line);
     border-radius: var(--border-radius);
@@ -929,7 +929,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     align-items: baseline;
     gap: 10px;
     margin: 0 !important;
-    padding: 8px 10px !important;
+    padding: 6px 8px !important;
     font-size: 1.3rem;
     font-weight: 600;
     color: rgb(var(--text-2)) !important;
@@ -943,10 +943,10 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     order: -1;
     opacity: 1 !important;
     padding: 0 !important;
-    min-width: 44px;
+    min-width: 34px;
     margin: 0 !important;
     float: none !important;
-    font-size: 2rem;
+    font-size: 1.5rem;
     font-weight: 700;
     color: rgb(var(--accent));
 }
@@ -959,16 +959,16 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 .medialist .filters > .filter-group:first-child > .group-header + span {
     flex-direction: column;
     align-items: flex-start;
-    gap: 6px;
-    margin-bottom: 8px !important;
-    padding: 0 0 14px !important;
+    gap: 4px;
+    margin-bottom: 6px !important;
+    padding: 0 8px 12px !important;
     border-bottom: 1px solid var(--line);
     border-radius: 0 !important;
     background: none !important;
 }
 
 .medialist .filters > .filter-group:first-child > .group-header + span .count {
-    font-size: 5rem;
+    font-size: 3.2rem;
     font-weight: 800;
     line-height: 1;
     color: rgb(var(--text-1));

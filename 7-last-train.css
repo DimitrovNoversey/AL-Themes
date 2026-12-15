@@ -8,10 +8,11 @@
     below. Colours are "r, g, b" so they can be used with any opacity.      */
 
 /*------------------------ IMPORTS (self-hosted in this repo) ------------------------*/
-/* Tip: swap @main for a commit hash or tag to stop jsDelivr serving a cached old copy. */
-@import url("https://cdn.jsdelivr.net/gh/DimitrovNoversey/AL-Themes@main/imports/mulish.css");
-@import url("https://cdn.jsdelivr.net/gh/DimitrovNoversey/AL-Themes@main/imports/border-radius-styling-1.0.6.css");
-@import url("https://cdn.jsdelivr.net/gh/DimitrovNoversey/AL-Themes@main/imports/social.css");
+/* Pinned to the commit that holds the imports, so jsDelivr never serves a stale or missing copy.
+   After changing anything in imports/, put the new commit hash here. */
+@import url("https://cdn.jsdelivr.net/gh/DimitrovNoversey/AL-Themes@e01a999586a9aa7d6b9e38467aee99b9c34c1c3f/imports/mulish.css");
+@import url("https://cdn.jsdelivr.net/gh/DimitrovNoversey/AL-Themes@e01a999586a9aa7d6b9e38467aee99b9c34c1c3f/imports/border-radius-styling-1.0.6.css");
+@import url("https://cdn.jsdelivr.net/gh/DimitrovNoversey/AL-Themes@e01a999586a9aa7d6b9e38467aee99b9c34c1c3f/imports/social.css");
 
 /*------------------------ EDIT ME: IMAGES, WORDS, WIDGETS ------------------------*/
 :root {
@@ -192,7 +193,7 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
 
 .banner > .container { justify-content: center; }
 
-.banner .shadow { background: linear-gradient(180deg, transparent 45%, rgba(0, 0, 0, 0.55)) !important; }
+.banner .shadow { display: none !important; }
 
 .banner-content {
     align-items: flex-end;
@@ -247,6 +248,7 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
     background: rgba(var(--surface-bar)) !important;
     border: 1px solid var(--line);
     border-top: 0;
+    border-radius: 0 0 var(--border-radius) var(--border-radius) !important;
     transition: background var(--t-fast), border-color var(--t-fast), top 0.4s ease !important;
 }
 
@@ -302,6 +304,7 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
     background: rgba(var(--surface-bar)) !important;
     border: 1px solid var(--line);
     border-bottom-color: var(--line);
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
     backdrop-filter: blur(var(--blur));
 }
 
@@ -348,6 +351,7 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
     background: rgba(var(--surface-panel)) !important;
     border: 1px solid var(--line);
     border-top: 0;
+    border-radius: 0 0 var(--border-radius) var(--border-radius);
 }
 
 .user .content.container:not(:has(.el-dialog__wrapper)) { backdrop-filter: blur(var(--blur)); }
@@ -356,6 +360,7 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
 :is(.overview .content-wrap, .activity-entry > .wrap, .activity-replies > .reply, .activity-feed-wrap > .activity-edit,
     .list-section, .stats .stat-card, .review-card, .thread-card, .comment-wrap, .follow-card) {
     border: 1px solid var(--line) !important;
+    border-radius: var(--border-radius) !important;
     transition: border-color var(--t-fast);
 }
 
@@ -413,6 +418,7 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
     padding: 10px !important;
     background: rgba(var(--surface-sunk)) !important;
     border: 1px solid var(--line);
+    border-radius: var(--border-radius);
 }
 
 .favourites.preview .favourites-wrap:not(.studios) {
@@ -426,6 +432,7 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
     height: auto !important;
     aspect-ratio: 85 / 115;
     margin: 0 !important;
+    border-radius: var(--radius-sm);
 }
 
 .favourites-wrap > .favourite:not(.studio) {
@@ -752,7 +759,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 }
 
 .medialist .title > :not(.notes) { font-style: italic; }
-.medialist.table.compact .entry .title::before { color: rgba(var(--accent), 0.6); }
+.medialist.compact .entry .title::before { color: rgba(var(--accent), 0.6); }
 .medialist :is(.notes, .repeat)::before { width: max-content; max-width: 75%; }
 
 .medialist .release-status.RELEASING {
@@ -760,24 +767,31 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     box-shadow: 0 0 5px rgb(var(--accent));
 }
 
-/* rows lift, cover pops out of the row */
-.medialist.table .entry {
-    position: relative;
+/* rows lift, AniList's big hover cover pops in beside the row */
+.medialist:is(.list, .compact) .entry {
     transition: transform var(--t-fast) var(--ease), box-shadow var(--t-fast), background var(--t-fast);
 }
 
-.medialist.table .entry:hover {
+.medialist:is(.list, .compact) .entry:hover {
     z-index: 2;
     transform: translateY(-2px);
+    color: rgb(var(--text-1)) !important;
     background: rgba(var(--surface-card)) !important;
+    border-radius: var(--radius-sm);
     box-shadow: 0 0 0 1px var(--line-strong), 0 8px 20px rgba(0, 0, 0, 0.45);
 }
 
-.medialist.table .entry .cover .image { transition: transform var(--t-fast) var(--ease), box-shadow var(--t-fast); }
+.medialist:is(.list, .compact) .entry .cover .image { border-radius: 6px !important; }
 
-.medialist.table .entry:hover .cover .image {
-    transform: scale(1.25);
-    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.6);
+.medialist:is(.list, .compact) .entry:hover .cover .image {
+    border-radius: var(--radius-sm) !important;
+    outline: 1px solid rgb(var(--accent));
+    box-shadow: var(--pop-shadow) !important;
+    animation: lt-pop var(--t-fast) var(--ease) both;
+}
+
+@keyframes lt-pop {
+    from { opacity: 0; transform: scale(0.85); }
 }
 
 /* grid view: same pop as the overview favourites */

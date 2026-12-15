@@ -661,22 +661,21 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     transition: transform var(--t-fast) var(--ease), border-color var(--t-fast), box-shadow var(--t-fast), background var(--t-fast) !important;
 }
 
+.activity-feed-wrap, .activity-feed { overflow: visible !important; }
+
 .activity-entry > .wrap:hover {
     transform: translateY(-2px);
     background: color-mix(in srgb, rgb(var(--accent)) 10%, rgba(var(--surface-card))) !important;
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    box-shadow: inset 0 0 0 1px var(--line-strong), 0 10px 24px rgba(0, 0, 0, 0.45);   /* inset ring survives edge clipping */
 }
 
 .activity-entry .cover {
     filter: brightness(80%);
-    transition: filter var(--t-fast), transform var(--t-fast) var(--ease), box-shadow var(--t-fast);
+    transition: filter var(--t-fast);
 }
 
-.activity-entry > .wrap:hover .cover {
-    filter: brightness(100%);
-    transform: scale(1.06);
-    box-shadow: var(--pop-shadow);
-}
+/* no cover scaling: it would grow past the dropdown bar on top of it */
+.activity-entry > .wrap:hover .cover { filter: brightness(100%); }
 .activity-replies { margin: 10px 10px 0; }
 .activity-replies > .reply { margin-bottom: 10px !important; }
 .activity-entry .time .action.active { color: rgb(var(--accent)); }

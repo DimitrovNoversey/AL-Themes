@@ -110,6 +110,7 @@
     --chart-4: color-mix(in srgb, rgb(var(--accent)) 45%, rgb(16, 18, 17));
     --chart-5: color-mix(in srgb, rgb(var(--accent)) 33%, rgb(16, 18, 17));
     --chart-6: color-mix(in srgb, rgb(var(--accent)) 24%, rgb(16, 18, 17));
+    --bar-gap: 34px;                   /* space between bars in the stats bar charts */
     --pop-scale: 1.12;
     --pop-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
     --row-hover-bg: color-mix(in srgb, rgb(var(--accent)) 45%, rgb(16, 18, 17));   /* list rows on hover: solid; raise 45% for lighter */
@@ -1576,8 +1577,8 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 
 /* bars: dim body, bright cap, hairline baseline */
 .stats .bar {
-    width: 60% !important;
-    max-width: 56px !important;
+    width: calc(100% - var(--bar-gap)) !important;   /* same gap in every bar chart, so fewer bars = thicker bars */
+    max-width: none !important;
     background: rgba(var(--accent), 0.22) !important;
     border-top: 3px solid rgb(var(--accent));
     border-radius: 3px 3px 0 0 !important;

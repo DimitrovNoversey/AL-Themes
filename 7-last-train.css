@@ -667,6 +667,8 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     transform: translateY(-2px);
     background: color-mix(in srgb, rgb(var(--accent)) 10%, rgba(var(--surface-card))) !important;
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    border-color: transparent !important;   /* the ring below takes over, so it stays 1px */
+    background-clip: padding-box !important;
 }
 
 /* hover ring drawn on top of the cover and dropdown bar, inside the edge so it can't get clipped */
@@ -675,7 +677,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     position: absolute;
     inset: 0;
     z-index: 5;
-    border-radius: inherit;
+    border-radius: calc(var(--border-radius) - 1px);   /* same curve the cover/bar get clipped to */
     box-shadow: inset 0 0 0 1px transparent;
     pointer-events: none;
     transition: box-shadow var(--t-fast);

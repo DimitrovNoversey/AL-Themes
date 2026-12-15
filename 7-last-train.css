@@ -770,9 +770,19 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     margin-bottom: 8px !important;   /* same gap as between replies */
 }
 
+/* activities use the replies' smaller corner; everything inside that reads --border-radius follows */
+.activity-entry > .wrap { --border-radius: var(--radius-sm); }
+
 /* load more: same 8px under the last activity (cancels the wrap's grid gap and AniList's 20px) */
 .activity-feed-wrap > .scroller { margin-top: -12px !important; }
 .activity-feed-wrap > .scroller .load-more { margin-top: 0 !important; }
+.load-more {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm) !important;
+    transition: border-color var(--t-fast), background var(--t-fast), color var(--t-fast) !important;
+}
+
+.load-more:hover { color: rgb(var(--text-1)) !important; border-color: var(--line-strong); background: color-mix(in srgb, rgb(var(--accent)) 10%, rgba(var(--surface-card))) !important; }
 
 .activity-entry > .wrap,
 .user-comments > .wrap > .comment-wrap {   /* forum comments on the social tab behave like activities */

@@ -1483,6 +1483,17 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 }
 
 .stat-card .relations-wrap { background: rgba(var(--surface-sunk)) !important; }
+
+/* covers scroll natively instead of AniList's arrows: the arrows page in fixed steps and run past the
+   last cover, a real scroll stops exactly at the end (drag the thin bar, shift + wheel, or trackpad) */
+.stat-card .relations-wrap .button.circle { display: none !important; }
+.stat-card .relations-inner-wrap {
+    overflow-x: auto !important;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(var(--accent), 0.45) transparent;
+}
+.stat-card .relations { transform: none !important; }
 .stat-card .relations { padding-block: 8px; }
 
 .stat-card .relations > * {

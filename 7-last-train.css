@@ -416,7 +416,7 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
     color: rgb(var(--text-1));
 }
 
-.about > .content-wrap { scrollbar-width: none; padding-block: 26px !important; }
+.about > .content-wrap { scrollbar-width: none; padding-block: 24px 22px !important; }
 /* bio: drop the empty paragraphs (hidden links, blank lines) so the padding is even on all four sides */
 .about .markdown p:is(:empty, :has(> a:only-child:empty)) { display: none; }
 .about .markdown > :first-child { margin-top: 0 !important; }

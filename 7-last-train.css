@@ -96,6 +96,7 @@
     --pop-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
     --row-hover-bg: color-mix(in srgb, rgb(var(--accent)) 45%, rgb(16, 18, 17));   /* list rows on hover: solid; raise 45% for lighter */
     --row-pop-scale: 1.025;
+    --cover-z: 9999;   /* stacking level of the big list hover cover */
 
     /* Motion */
     --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -801,8 +802,12 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     transition: transform var(--t-fast) var(--ease), box-shadow var(--t-fast), background var(--t-fast);
 }
 
+/* the load-in animation makes each list section its own layer, so lift the hovered one
+   above script-added overlays; raise --cover-z if something still covers the big cover */
+.medialist .list-section:has(.entry:hover) { position: relative; z-index: var(--cover-z); }
+
 .medialist:is(.list, .compact) .entry:hover {
-    z-index: 2;
+    z-index: var(--cover-z);
     transform: scale(var(--row-pop-scale));
     color: rgb(var(--text-1)) !important;
     background: var(--row-hover-bg) !important;

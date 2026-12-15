@@ -1003,7 +1003,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 
 :is(.activity-feed-wrap, .reply-wrap) .activity-edit .el-textarea__inner::placeholder { color: rgb(var(--text-3)); }
 
-/* preview: a strip under a dashed line instead of a card in a card; header dropped, it's you */
+/* preview: a strip under a dashed line instead of a card in a card */
 :is(.activity-feed-wrap, .reply-wrap) .activity-edit :is(.activity-entry.preview, .reply.preview).preview {
     position: relative;
     margin: 0 !important;
@@ -1026,7 +1026,12 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     color: rgb(var(--text-3));
 }
 
-.activity-edit :is(.activity-entry.preview, .reply.preview) :is(.header, .time) { display: none !important; }
+.activity-edit :is(.activity-entry.preview, .reply.preview) .time { display: none !important; }
+.activity-edit :is(.activity-entry.preview, .reply.preview) .header { display: flex !important; align-items: center; margin-bottom: 10px; }
+.activity-edit .activity-entry.preview .header .avatar { width: 34px !important; height: 34px !important; border-radius: 50% !important; }
+.activity-edit .activity-entry.preview .header > .name { height: auto !important; }
+.activity-edit .activity-entry.preview .header > .name::after { margin-top: 1px; }
+.activity-edit .reply.preview .reply-markdown { padding-left: 40px !important; }   /* same indent as posted replies */
 .activity-edit .activity-entry.preview :is(.wrap, .text) { margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; transform: none !important; }
 .activity-edit .activity-entry.preview > .wrap::after { display: none !important; }
 .activity-edit .preview :is(.markdown, .reply-markdown) { margin: 0 !important; padding: 0 !important; }
@@ -1042,9 +1047,32 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     border-top: 1px solid var(--line);
 }
 
-:is(.activity-feed-wrap, .reply-wrap) .activity-edit > .actions .button { padding: 7px 18px !important; font-size: 1.2rem !important; }
-.activity-edit > .actions .button.cancel { margin: 0 auto 0 0 !important; background: none !important; border: 0 !important; color: rgb(var(--text-3)) !important; }
-.activity-edit > .actions .button.cancel:hover { color: rgb(var(--text-1)) !important; }
+/* buttons: hairline pills like the feed filters; post carries the sage tint */
+:is(.activity-feed-wrap, .reply-wrap) .activity-edit > .actions .button {
+    min-width: 86px;
+    justify-content: center;
+    padding: 8px 18px !important;
+    font-size: 12px !important;
+    line-height: 15px;
+    color: rgb(var(--text-1)) !important;
+    background: rgba(var(--accent), 0.14) !important;
+    border: 1px solid var(--line-strong) !important;
+    border-radius: var(--border-radius) !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+    transition: background var(--t-fast), border-color var(--t-fast), color var(--t-fast) !important;
+}
+
+:is(.activity-feed-wrap, .reply-wrap) .activity-edit > .actions .button:hover { background: rgba(var(--accent), 0.3) !important; border-color: rgb(var(--accent)) !important; }
+
+:is(.activity-feed-wrap, .reply-wrap) .activity-edit > .actions .button.cancel {
+    margin: 0 auto 0 0 !important;
+    color: rgb(var(--text-2)) !important;
+    background: rgba(var(--surface-card)) !important;
+    border-color: var(--line) !important;
+}
+
+:is(.activity-feed-wrap, .reply-wrap) .activity-edit > .actions .button.cancel:hover { color: rgb(var(--text-1)) !important; background: rgba(var(--accent), 0.14) !important; border-color: var(--line-strong) !important; }
 
 .el-input.is-focus, .el-input__inner:focus, .el-textarea__inner:focus { box-shadow: none !important; }
 

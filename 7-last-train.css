@@ -294,7 +294,9 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
 
 /* page loading bar */
 .__cov-progress,
-#nprogress .bar {
+#nprogress .bar,
+body [style*="61, 180, 242"]:not(img, svg),
+body [style*="3db4f2" i]:not(img, svg) {
     background: rgb(var(--accent)) !important;
     box-shadow: 0 0 8px rgba(var(--accent), 0.6);
 }

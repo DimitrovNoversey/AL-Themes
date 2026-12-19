@@ -1214,7 +1214,16 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 .reply .avatar { width: 34px; height: 34px; border-radius: 50% !important; background-position: top; }
 
 /*------------------------ ANIME / MANGA LISTS ------------------------*/
-.user .medialist:has(> .filters-wrap) { grid-template-columns: var(--list-side) minmax(0, 1fr); }
+.user .medialist:has(> .filters-wrap) { grid-template-columns: var(--list-side) minmax(0, 1fr); column-gap: 30px; }
+
+/* view switch on the search bar's row, first list level with the counts card */
+@media (min-width: 761px) {
+    .medialist .lists { margin-top: 0; padding-top: 0; }
+    .medialist .lists > .actions { top: 0; }
+    .medialist .layout-switch { box-sizing: border-box; height: 40px; padding-block: 0; }
+    .medialist .list-wrap:first-of-type { margin-top: 0; padding-top: 0; }
+    .medialist .section-name { display: flex; align-items: center; height: 40px; margin: 0 0 20px; }
+}
 
 .list-head > div {
     font-weight: 700;

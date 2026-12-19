@@ -343,7 +343,7 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
     width: max-content;
     height: auto;
     margin: 0 auto;
-    padding: 6px;
+    padding: 7px;
     pointer-events: auto;
 }
 
@@ -371,13 +371,14 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
 #nav .user {
     position: relative;
     flex: none;
-    display: grid;
-    place-items: center;
-    width: 38px;
-    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
     margin: 0 !important;
     padding: 0 !important;
-    border-radius: 10px;
+    border-radius: 11px;
     color: rgb(var(--text-2)) !important;
     background: none;
     transition: color var(--t-fast), background var(--t-fast);
@@ -401,8 +402,8 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
 #nav .links::after {
     content: "";
     width: 1px;
-    height: 18px;
-    margin: 0 8px;
+    height: 20px;
+    margin: 0 9px;
     background: var(--line);
 }
 
@@ -421,13 +422,14 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
 #nav .links .link::before,
 #nav .wrap .search::before {
     content: "";
-    width: 18px;
-    height: 18px;
+    flex: none;
+    width: 20px;
+    height: 20px;
     background: currentColor;
     -webkit-mask: var(--ico-home) center / contain no-repeat;
     mask: var(--ico-home) center / contain no-repeat;
 }
-#nav .logo::before                     { width: 22px; -webkit-mask-image: var(--ico-logo); mask-image: var(--ico-logo); }
+#nav .logo::before                     { width: 25px; -webkit-mask-image: var(--ico-logo); mask-image: var(--ico-logo); }
 #nav .link[href*="/user/"]::before     { -webkit-mask-image: var(--ico-profile); mask-image: var(--ico-profile); }
 #nav .link[href$="/animelist"]::before { -webkit-mask-image: var(--ico-anime); mask-image: var(--ico-anime); }
 #nav .link[href$="/mangalist"]::before { -webkit-mask-image: var(--ico-manga); mask-image: var(--ico-manga); }
@@ -472,8 +474,8 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
 /* avatar */
 #nav .user-wrap { display: grid; place-items: center; width: 100%; height: 100%; }
 #nav .user .avatar {
-    width: 22px !important;
-    height: 22px !important;
+    width: 25px !important;
+    height: 25px !important;
     border-radius: 50% !important;
     box-shadow: 0 0 0 1.5px rgb(var(--surface-solid)), 0 0 0 2.5px rgba(var(--text-2), 0.55);
     transition: box-shadow var(--t-fast);
@@ -482,8 +484,8 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
 
 #nav .user .notification-dot {
     position: absolute;
-    top: 3px;
-    right: 1px;
+    top: 4px;
+    right: 2px;
     left: auto;
     bottom: auto;
     width: 15px;
@@ -508,7 +510,7 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
     font-size: 1.35rem;
 }
 #nav .browse-wrap > .dropdown { left: calc(50% - 135px); width: 270px; }
-#nav .user-wrap > .dropdown { right: -7px; width: 210px; }
+#nav .user-wrap > .dropdown { right: -8px; width: 210px; }
 #nav .dropdown::before { display: none; }
 
 #nav .dropdown :is(.primary-links, .footer) {

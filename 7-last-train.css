@@ -540,7 +540,7 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
     border-radius: 9px;
     color: rgb(var(--text-2));
     font-size: 1.35rem;
-    font-weight: 600;
+    font-weight: 800;
     transition: color var(--t-fast), background var(--t-fast);
 }
 #nav .dropdown .primary-link:hover,

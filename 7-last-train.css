@@ -343,7 +343,7 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
     width: max-content;
     height: auto;
     margin: 0 auto;
-    padding: 7px;
+    padding: 7px 11px;
     pointer-events: auto;
 }
 
@@ -510,7 +510,7 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
     font-size: 1.35rem;
 }
 #nav .browse-wrap > .dropdown { left: calc(50% - 135px); width: 270px; }
-#nav .user-wrap > .dropdown { right: -8px; width: 210px; }
+#nav .user-wrap > .dropdown { right: -12px; width: 210px; }
 #nav .dropdown::before { display: none; }
 
 #nav .dropdown :is(.primary-links, .footer) {

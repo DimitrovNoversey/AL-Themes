@@ -88,6 +88,7 @@
     /* Layout */
     --page-width: 1140px;
     --left-col: 380px;
+    --list-side: 210px;                /* sidebar on the anime / manga lists */
     --col-gap: 34px;
     --stack-gap: 18px;                 /* space between the left column's sections */
     --border-radius: 12px;             /* also read by the border-radius import */
@@ -1213,6 +1214,8 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 .reply .avatar { width: 34px; height: 34px; border-radius: 50% !important; background-position: top; }
 
 /*------------------------ ANIME / MANGA LISTS ------------------------*/
+.user .medialist:has(> .filters-wrap) { grid-template-columns: var(--list-side) minmax(0, 1fr); }
+
 .list-head > div {
     font-weight: 700;
     font-style: italic;

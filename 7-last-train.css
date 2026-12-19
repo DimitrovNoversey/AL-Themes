@@ -292,6 +292,13 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
     border: 1px solid rgba(var(--accent), 0.35);
 }
 
+/* page loading bar */
+.__cov-progress,
+#nprogress .bar {
+    background: rgb(var(--accent)) !important;
+    box-shadow: 0 0 8px rgba(var(--accent), 0.6);
+}
+
 /*------------------------ GLOBAL NAVBAR (floating glass bar) ------------------------*/
 #nav.nav {
     left: calc((100% - var(--page-width)) / 2);

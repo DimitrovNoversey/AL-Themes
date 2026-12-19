@@ -20,6 +20,8 @@
     --avatar-image: url("https://i.imgur.com/8ITV139.png");        /* standing character */
     --avatar-w: 340px;
     --avatar-h: 380px;
+    --avatar-x: 6%;                    /* avatar distance from the right edge */
+    --name-size: 7.2rem;
 
     /* Your words */
     --status-text: "tired";                 /* under your name */
@@ -91,8 +93,9 @@
     --stack-gap: 18px;                 /* space between the left column's sections */
     --border-radius: 12px;             /* also read by the border-radius import */
     --radius-sm: 8px;
-    --tab-dash: 22px;                  /* marker under the current tab */
-    --tab-dash-hover: 14px;
+    --tab-dash: 100%;                  /* marker under the current tab */
+    --tab-dash-hover: 12px;
+    --tab-gap: 28px;
     --fav-cols: 5;
 
     /* Hover pop */
@@ -216,17 +219,24 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
     background-color: transparent !important;
 }
 
-.banner > .container { justify-content: center; }
+.banner > .container { padding-inline: 0 !important; }
 
 .banner .shadow { display: none !important; }
 
 .banner-content {
-    align-items: flex-end;
-    justify-content: center;
-    gap: 22px;
+    position: relative;
+    flex-wrap: wrap;
+    align-items: center;
+    align-content: flex-end;
+    column-gap: 14px;
+    padding: 0 30px 34px;
 }
 
+/* standing avatar on the right */
 .banner-content > .avatar {
+    position: absolute;
+    right: var(--avatar-x);
+    bottom: 0;
     box-sizing: content-box;
     width: 0 !important;
     height: 0 !important;
@@ -237,27 +247,44 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
     border-radius: 0 !important;
 }
 
+/* big name, then status and buttons on one line */
+.name-wrapper { display: contents; }
+
 .name-wrapper > .name {
+    order: -2;
+    flex-basis: 100%;
+    margin: 0;
+    padding: 0;
     filter: none !important;
-    padding: 8px 16px 10px;
-    border-radius: var(--border-radius);
-    background: rgba(var(--surface-bar));
-    border: 1px solid var(--line-bar);
-    backdrop-filter: blur(var(--blur));
-    color: rgb(var(--text-2));
-    font-size: 2.2rem;
-    font-weight: 700;
-    text-align: center;
-    text-shadow: 0 0 6px #000;
+    color: rgb(var(--text-1));
+    font-size: min(var(--name-size), 9vw);
+    font-weight: 900;
+    letter-spacing: -0.025em;
+    line-height: 0.95;
+    text-align: left;
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
 }
 
-.name-wrapper > .name::after {
+.name-wrapper::after {
     content: var(--status-text);
-    display: block;
-    margin-top: 2px;
-    font-size: 1.3rem;
+    order: -1;
+    margin-top: 12px;
+    font-size: 1.4rem;
+    font-weight: 700;
     color: rgb(var(--accent));
-    text-transform: lowercase;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+}
+
+.banner-content:has(.actions > :is(.follower-badge, .nav-btn, .donator-badge)) .name-wrapper::after {
+    padding-right: 38px;
+    background: linear-gradient(rgba(var(--accent), 0.5), rgba(var(--accent), 0.5)) right center / 24px 1px no-repeat;
+}
+
+.banner-content .actions {
+    display: flex;
+    gap: 8px;
+    margin: 12px 0 0;
+    padding: 0;
 }
 
 .banner-content :is(.follower-badge, .nav-btn, .donator-badge:not(.rainbow)) {
@@ -285,12 +312,15 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
 #nav.nav.transparent {
     background: transparent !important;
     border-color: transparent;
+    border-bottom-color: rgba(var(--accent), 0.22);
+    border-radius: 0 !important;
     box-shadow: none;
     backdrop-filter: none;
 }
 
 #nav.nav.transparent :is(.links .link, .browse-wrap) { text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6); }
-#nav.nav.transparent .wrap .search { background: rgba(12, 14, 13, 0.35); border-color: rgba(var(--accent), 0.22); }
+#nav.nav.transparent .wrap .search { padding-inline: 0; background: none; border-color: transparent; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6); }
+#nav.nav.transparent :is(.links .link, .browse-wrap):hover { background: none; color: rgb(var(--text-1)); }
 
 #nav .links .link,
 #nav .browse-wrap {
@@ -354,13 +384,21 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
     pointer-events: none;
 }
 
-.nav-wrap .nav { justify-content: center; align-items: stretch; height: 100%; padding-bottom: 0 !important; margin-bottom: 0 !important; }
+.nav-wrap .nav {
+    display: flex;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: var(--tab-gap);
+    height: 100%;
+    padding: 0 30px !important;
+    margin-bottom: 0 !important;
+}
 
 .nav-wrap .nav > .link {
     position: relative;
     font-size: 0 !important;
-    padding: 15px !important;
-    margin-block: 0 !important;
+    padding: 16px 0 !important;
+    margin: 0 !important;
     background: none !important;
     color: rgb(var(--text-3)) !important;
     transition: color var(--t-fast);
@@ -388,14 +426,13 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
 .nav-wrap .nav > .link::after {
     content: "";
     position: absolute;
-    left: 50%;
+    left: 0;
     bottom: -1px;
     z-index: 1;
     width: 0;
     height: 2px;
     border-radius: 2px;
     background: rgb(var(--accent));
-    transform: translateX(-50%);
     transition: width var(--t-fast) var(--ease);
 }
 

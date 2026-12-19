@@ -24,7 +24,12 @@
 
     /* Your words */
     --status-text: "tired";                 /* under your name */
-    --search-text: "find something to watch"; /* next to the search icon */
+    --search-text: "find something to watch"; /* hover label on the search icon */
+    --nav-home: "home";                     /* hover labels in the navbar */
+    --nav-profile: "profile";
+    --nav-anime: "anime list";
+    --nav-manga: "manga list";
+    --nav-forum: "forum";
     --tab-overview: "index";
     --tab-anime: "anime";
     --tab-manga: "manga";
@@ -298,57 +303,162 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
     box-shadow: 0 0 8px rgba(var(--accent), 0.6);
 }
 
-/*------------------------ GLOBAL NAVBAR (floating glass bar) ------------------------*/
+/*------------------------ GLOBAL NAVBAR (icon dock) ------------------------*/
+#nav {
+    --ico-home: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7v9h-5.5v-5.5h-5V20H4z"/></svg>');
+    --ico-profile: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.4-3.8 4.3-5.8 7.5-5.8s6.1 2 7.5 5.8"/></svg>');
+    --ico-anime: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="M10.5 9.5v5l4-2.5z" fill="black"/></svg>');
+    --ico-manga: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h11a2 2 0 0 1 2 2v14H8.5A2.5 2.5 0 0 1 6 17.5z"/><path d="M6 17.5A2.5 2.5 0 0 1 8.5 15H19"/></svg>');
+    --ico-browse: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>');
+    --ico-forum: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11v8H9l-3.5 3v-3H4z"/><path d="M18 9h2v8h-1.5v3L15 17h-4v-1.5"/></svg>');
+    --ico-search: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m15.5 15.5 4 4"/></svg>');
+}
+
+/* the bar itself stays invisible, the dock inside it is the glass */
 #nav.nav {
     left: calc((100% - var(--page-width)) / 2);
     width: var(--page-width);
-    height: 52px;
-    margin-top: 14px;
-    background: rgba(var(--surface-bar)) !important;
-    border: 1px solid var(--line-bar);
-    border-radius: 14px !important;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-    transition: background var(--t-fast), border-color var(--t-fast), top 0.4s ease !important;
+    height: auto;
+    padding-top: 14px;
+    background: none !important;
+    border: 0;
+    box-shadow: none;
+    pointer-events: none;
+    transition: top 0.4s ease !important;
 }
 
-#nav.nav:not(:has(.quick-search.visible)) { backdrop-filter: blur(var(--blur)); }
+#nav .wrap {
+    display: flex !important;
+    align-items: center;
+    gap: 4px;
+    width: max-content;
+    height: auto;
+    margin: 0 auto;
+    padding: 6px;
+    background: rgba(var(--surface-bar));
+    border: 1px solid var(--line-bar);
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(var(--blur));
+    pointer-events: auto;
+}
+
+#nav .quick-search { pointer-events: auto; }
+
+/* tiles */
+#nav .logo,
+#nav .links .link,
+#nav .wrap .search,
+#nav .user {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 10px;
+    color: rgb(var(--text-3)) !important;
+    background: none;
+    transition: color var(--t-fast), background var(--t-fast);
+}
 
 #nav .links .link,
+#nav .wrap .search { font-size: 0 !important; }
+
+#nav .logo { width: 44px; }
+
+#nav .links,
 #nav .browse-wrap {
-    padding: 6px 4px !important;
-    margin: 0 10px !important;
-    color: rgb(var(--text-2)) !important;
-    transition: color var(--t-fast);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    padding: 0 !important;
+}
+
+/* hairlines around the links */
+#nav .links::before,
+#nav .links::after {
+    content: "";
+    width: 1px;
+    height: 22px;
+    margin: 0 6px;
+    background: var(--line);
 }
 
 #nav .links .link:hover,
-#nav .browse-wrap:hover,
-#nav .links .link.router-link-active {
+#nav .wrap .search:hover {
     color: rgb(var(--text-1)) !important;
+    background: rgba(var(--accent), 0.09);
 }
 
-#nav .links .link.router-link-active { font-weight: 800; }
-
-#nav .wrap .search {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 6px 12px;
-    border-radius: 10px;
-    color: rgb(var(--text-3));
-    transition: background var(--t-fast);
+/* current page: sage tile with a dot */
+#nav .links .link.router-link-exact-active,
+#nav .links:not(:has(.router-link-exact-active)) .link.router-link-active[href$="/"] {
+    color: rgb(var(--text-1)) !important;
+    background: radial-gradient(circle at 50% calc(100% - 5px), rgb(var(--accent)) 2px, transparent 2.5px), rgba(var(--accent), 0.2);
 }
 
+/* icons */
+#nav .links .link::before,
+#nav .wrap .search::before {
+    content: "";
+    width: 18px;
+    height: 18px;
+    background: currentColor;
+    -webkit-mask: var(--ico-home) center / contain no-repeat;
+    mask: var(--ico-home) center / contain no-repeat;
+}
+#nav .link[href*="/user/"]::before            { -webkit-mask-image: var(--ico-profile); mask-image: var(--ico-profile); }
+#nav .link[href$="/animelist"]::before        { -webkit-mask-image: var(--ico-anime); mask-image: var(--ico-anime); }
+#nav .link[href$="/mangalist"]::before        { -webkit-mask-image: var(--ico-manga); mask-image: var(--ico-manga); }
+#nav .browse-wrap > .link::before             { -webkit-mask-image: var(--ico-browse); mask-image: var(--ico-browse); }
+#nav .link[href^="/forum"]::before            { -webkit-mask-image: var(--ico-forum); mask-image: var(--ico-forum); }
+#nav .wrap .search::before                    { -webkit-mask-image: var(--ico-search); mask-image: var(--ico-search); }
+#nav .wrap .search > svg,
+#nav .user-wrap > svg { display: none; }
+
+/* hover labels */
+#nav .links > .link::after,
 #nav .wrap .search::after {
-    content: var(--search-text);
-    font-size: 1.3rem;
-    color: rgb(var(--text-3));
+    content: var(--nav-home);
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    padding: 4px 10px;
+    border-radius: 7px;
+    background: rgb(var(--surface-solid));
+    border: 1px solid var(--line);
+    color: rgb(var(--text-1));
+    font-size: 1.15rem;
+    font-weight: 700;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translate(-50%, -3px);
+    transition: opacity var(--t-fast), transform var(--t-fast) var(--ease);
+    pointer-events: none;
+}
+#nav .links > .link[href*="/user/"]::after     { content: var(--nav-profile); }
+#nav .links > .link[href$="/animelist"]::after { content: var(--nav-anime); }
+#nav .links > .link[href$="/mangalist"]::after { content: var(--nav-manga); }
+#nav .links > .link[href^="/forum"]::after     { content: var(--nav-forum); }
+#nav .wrap .search::after                      { content: var(--search-text); }
+
+#nav .links > .link:hover::after,
+#nav .wrap .search:hover::after {
+    opacity: 1;
+    transform: translate(-50%, 0);
 }
 
-#nav .wrap .search:hover { background: rgba(var(--accent), 0.1); }
+/* avatar */
+#nav .user-wrap { display: grid; place-items: center; }
+#nav .user .avatar { width: 28px !important; height: 28px !important; border-radius: 50% !important; }
 
 .logo img {
-    padding: 6px;
+    width: auto !important;
+    height: 22px !important;
+    padding: 0;
     content: url('data:image/svg+xml,<%3Fxml version="1.0" encoding="UTF-8" standalone="no"%3F><svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 361 273"><defs><style> .cls-1 { fill: %23fefefe; } .cls-1, .cls-2 { stroke-width: 0px; } .cls-2 { fill: %23a8b6b0; } </style></defs><path class="cls-2" d="m246.92,203.27V16.6c0-10.7-5.89-16.6-16.56-16.6h-36.43c-10.67,0-16.56,5.9-16.56,16.6v88.65c0,2.5,24,14.09,24.62,16.54,18.28,71.61,3.97,128.92-13.36,131.6,28.34,1.4,31.45,15.06,10.35,5.73,3.23-38.21,15.83-38.13,52.05-1.41.31.32,7.43,15.28,7.87,15.28h85.54c10.67,0,16.56-5.9,16.56-16.6v-36.52c0-10.7-5.89-16.6-16.56-16.6h-97.52Z" /><path class="cls-1" d="m95.68,0L0,273h74.34l16.19-47.22h80.96l15.83,47.22h73.97L165.97,0h-70.29Zm11.78,165.28l23.18-75.63,25.39,75.63h-48.58Z" /></svg>');
 }
 

@@ -410,6 +410,9 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
     border-radius: 0 0 var(--border-radius) var(--border-radius);
 }
 
+/* every tab starts right at the panel padding */
+.user .content.container > * { margin-top: 0 !important; }
+
 /* panel blur */
 .user .content.container { position: relative; }
 .user .content.container::before {

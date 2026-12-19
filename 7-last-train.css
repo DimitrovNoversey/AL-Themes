@@ -1699,10 +1699,9 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 }
 
 .list.small .entry-dropdown { width: 50px !important; }
-.entry-dropdown .el-dropdown-link { display: flex; justify-content: center; height: 100%; }
-.entry-dropdown :is(svg, path) { fill: rgb(var(--text-1)) !important; color: rgb(var(--text-1)) !important; transition: transform 0.15s var(--ease); }
-.entry-dropdown:hover :is(svg, path) { transform: translateY(5px) !important; }
-.entry-dropdown .svg-inline--fa.fa-w-10 { width: 0.625em; height: auto; margin: -1px 0 1px; }
+.entry-dropdown .el-dropdown-link { display: flex; align-items: center; justify-content: center; height: 100%; }
+.entry-dropdown :is(svg, path) { fill: rgb(var(--text-1)) !important; color: rgb(var(--text-1)) !important; transform: none !important; }
+.entry-dropdown .svg-inline--fa.fa-w-10 { width: 0.625em; height: auto; margin: 0; }
 
 /*------------------------ STATS TAB ------------------------*/
 /* highlights */

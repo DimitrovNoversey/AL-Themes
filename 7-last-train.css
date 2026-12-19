@@ -477,10 +477,12 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
     width: 25px !important;
     height: 25px !important;
     border-radius: 50% !important;
-    box-shadow: 0 0 0 1.5px rgb(var(--surface-solid)), 0 0 0 2.5px rgba(var(--text-2), 0.55);
+    background-size: cover;
+    background-position: center;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
     transition: box-shadow var(--t-fast);
 }
-#nav .user:hover .avatar { box-shadow: 0 0 0 1.5px rgb(var(--surface-solid)), 0 0 0 2.5px rgb(var(--text-1)); }
+#nav .user:hover .avatar { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), 0 0 0 2px rgba(var(--accent), 0.7); }
 
 #nav .user .notification-dot {
     position: absolute;

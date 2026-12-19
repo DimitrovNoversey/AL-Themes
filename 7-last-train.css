@@ -1215,6 +1215,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 
 /*------------------------ ANIME / MANGA LISTS ------------------------*/
 .user .medialist:has(> .filters-wrap) { grid-template-columns: var(--list-side) minmax(0, 1fr); column-gap: 30px; }
+.medialist:is(.list, .compact) .list-wrap { margin-bottom: 30px; }
 
 /* view switch on the search bar's row, first list level with the counts card */
 @media (min-width: 761px) {

@@ -988,15 +988,15 @@ body:has(.content) .tooltip.tooltip:has(.circle) .title.title { border-radius: 0
 body:has(.content > .overview, .favourites .favourites) .tooltip .content { display: none; }
 body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.circle) { display: block; }
 
-/*------------------------ WIDGETS (live in the genre overview box) ------------------------*/
+/*------------------------ WIDGETS (live in the genre overview box: discord, then spotify) ------------------------*/
 .overview .desktop:has(> .genre-overview) {
     display: flex !important;
     flex-direction: column;
 }
 
-.overview .desktop:has(> .genre-overview) > .section-header { order: 1; font-size: 0; margin: 0 !important; padding-bottom: 10px; }
+.overview .desktop:has(> .genre-overview) > .section-header { order: 3; font-size: 0; margin: var(--stack-gap) 0 0 !important; padding-bottom: 10px; }
 .overview .desktop:has(> .genre-overview) > .section-header::before { content: var(--label-spotify); font-size: 1.4rem; }
-.overview .desktop:has(> .genre-overview) > .genre-overview { order: 2; }
+.overview .desktop:has(> .genre-overview) > .genre-overview { order: 4; }
 
 .genre-overview > * { display: none !important; }
 
@@ -1013,9 +1013,8 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 
 /* discord */
 .overview .desktop:has(> .genre-overview)::before {
-    order: 3;
+    order: 1;
     content: var(--label-discord);
-    margin-top: var(--stack-gap);
     padding: 0 0 10px 12px;
     font-size: 1.4rem;
     font-weight: 700;
@@ -1023,7 +1022,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 }
 
 .overview .desktop:has(> .genre-overview)::after {
-    order: 4;
+    order: 2;
     content: "";
     min-height: var(--discord-h);
     border: 1px solid var(--line);

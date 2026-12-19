@@ -259,22 +259,22 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
     letter-spacing: -0.025em;
     line-height: 0.95;
     text-align: left;
-    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7), 0 0 14px rgba(0, 0, 0, 0.45), 0 4px 32px rgba(0, 0, 0, 0.55);
 }
 
 .name-wrapper::after {
     content: var(--status-text);
     grid-column: 2;
+    justify-self: start;
     margin: 12px 0 34px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(var(--surface-bar));
+    border: 1px solid var(--line-bar);
+    backdrop-filter: blur(var(--blur));
     font-size: 1.4rem;
     font-weight: 700;
-    color: rgb(var(--accent));
-    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
-}
-
-.banner-content:has(.actions > :is(.follower-badge, .nav-btn, .donator-badge)) .name-wrapper::after {
-    padding-right: 38px;
-    background: linear-gradient(rgba(var(--accent), 0.5), rgba(var(--accent), 0.5)) right center / 24px 1px no-repeat;
+    color: color-mix(in srgb, rgb(var(--accent)) 55%, rgb(var(--text-1)));
 }
 
 .banner-content .actions {

@@ -2485,7 +2485,7 @@ body .v-modal.v-modal-leave { animation: lt-dim-out 0.2s ease forwards; }
 .medialist .list-section,
 .favourites .favourites,
 .user-social, .user-reviews, .stats-wrap > .overview {
-    animation: lt-rise var(--t-load) var(--ease) both;
+    animation: lt-rise var(--t-load) var(--ease) backwards;   /* "both" traps the edit window inside the post */
 }
 
 .overview > .section > :nth-child(2), .activity-feed > :nth-child(2) { animation-delay: calc(var(--stagger) * 1); }

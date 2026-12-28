@@ -98,7 +98,7 @@
     --page-width: 1140px;
     --left-col: 380px;
     --list-side: 210px;                /* sidebar on the anime / manga lists */
-    --col-gap: 34px;
+    --col-gap: 30px;                   /* same as the padding around the panel */
     --stack-gap: 18px;                 /* space between the left column's sections */
     --border-radius: 12px;             /* also read by the border-radius import */
     --radius-sm: 8px;

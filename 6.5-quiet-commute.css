@@ -169,7 +169,8 @@ body,
 }
 
 .activity-manga_list .title,
-.hohPinned .list .title[href^="/manga/"] {
+.hohPinned .list .title[href^="/manga/"],
+:is(.activity-markdown, .reply-markdown) {   /* automail colours manga links green */
     --color-green: var(--accent-manga) !important;
 }
 
@@ -755,7 +756,7 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
 }
 
 /*------------------------ OVERVIEW LAYOUT ------------------------*/
-.user .overview {
+.user .overview.overview {
     grid-template-columns: var(--left-col) minmax(0, 1fr) !important;
     grid-column-gap: var(--col-gap) !important;
 }
@@ -776,7 +777,7 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
     color: rgb(var(--text-1));
 }
 
-.about > .content-wrap { scrollbar-width: none; padding-block: 24px 22px !important; }
+.about > .content-wrap { scrollbar-width: none !important; padding-block: 24px 22px !important; }
 /* bio */
 .about .markdown p:is(:empty, :has(> a:only-child:empty)) { display: none; }
 .about .markdown > :first-child { margin-top: 0 !important; }
@@ -798,7 +799,9 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
 .favourites:has(> .favourites-wrap.staff) > .section-header::before      { content: var(--label-staff); }
 .favourites:has(> .favourites-wrap.studios) > .section-header::before    { content: var(--label-studios); }
 
-.favourites.preview .favourites-wrap {
+.favourites.preview.preview .favourites-wrap {
+    width: auto !important;              /* automail makes this 470px */
+    grid-template-rows: none !important;
     padding: 10px !important;
     background: rgba(var(--surface-sunk)) !important;
     border: 1px solid var(--line);
@@ -838,6 +841,25 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
     background: transparent !important;
     box-shadow: none !important;
 }
+
+/* studios as a compact list of names, also with automail (it makes tall boxes with logos) */
+.favourites.preview.preview .favourites-wrap.studios {
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 10px 17px !important;
+}
+
+.favourites.preview.preview .favourites-wrap > .favourite.studio {
+    display: block;
+    min-height: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 1.4rem;
+    background: none !important;
+}
+
+.favourites.preview.preview .favourites-wrap > .favourite.studio::after { display: none; }
 
 /* favourites tab */
 .favourites > .favourites:not(.preview) {
@@ -1271,6 +1293,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 
 .reply > .header > .name { height: auto !important; }
 .reply > .header > .name::after { margin-top: 1px; }
+.activity-entry > .wrap > .time:hover { background: none !important; }   /* automail adds a box */
 .activity-entry .time .action.active { color: rgb(var(--accent)); }
 
 /* filter pills */
@@ -1285,7 +1308,8 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 .activity-feed-wrap > .section-header .el-dropdown { display: flex; width: 100%; justify-content: center; }
 .activity-feed-wrap > .section-header .el-dropdown-link { display: none !important; }
 
-.activity-feed-wrap > .section-header .el-dropdown-menu {
+/* doubled class names: beats automail's own version of these buttons */
+.activity-feed-wrap.activity-feed-wrap > .section-header.section-header .el-dropdown-menu {
     display: flex !important;
     position: static !important;
     flex-wrap: wrap;
@@ -1299,7 +1323,8 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     box-shadow: none !important;
 }
 
-.activity-feed-wrap > .section-header .el-dropdown-menu__item {
+.activity-feed-wrap.activity-feed-wrap > .section-header.section-header .el-dropdown-menu__item.el-dropdown-menu__item {
+    display: block;
     min-width: 86px;
     margin: 0 !important;
     padding: 8px 18px !important;
@@ -1314,7 +1339,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
     transition: background var(--t-fast), border-color var(--t-fast);
 }
 
-.activity-feed-wrap > .section-header .el-dropdown-menu__item:hover {
+.activity-feed-wrap.activity-feed-wrap > .section-header.section-header .el-dropdown-menu__item.el-dropdown-menu__item:hover {
     color: rgb(var(--text-1)) !important;
     background: rgba(var(--accent), 0.14) !important;
     border-color: var(--line-strong);
@@ -1586,11 +1611,10 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 }
 
 .medialist .filters > .filter-group:first-child > span .count {
-    order: -1;
+    position: static !important;         /* automail takes it out of line */
     opacity: 1 !important;
     padding: 0 !important;
-    min-width: 34px;
-    margin: 0 !important;
+    margin: 0 0 0 auto !important;
     float: none !important;
     font-size: 1.5rem;
     font-weight: 700;
@@ -2437,7 +2461,7 @@ body .v-modal.v-modal-leave { animation: lt-dim-out 0.2s ease forwards; }
 
 /*------------------------ SMALL SCREENS ------------------------*/
 @media (max-width: 1040px) {
-    .user .overview { grid-template-columns: 1fr !important; }
+    .user .overview.overview { grid-template-columns: 1fr !important; }
     .overview > .section:last-child > .stats-wrap { grid-template-columns: 1fr; }
     .banner-content > .avatar { padding: calc(var(--avatar-h) / 3) calc(var(--avatar-w) / 3) !important; }
 }

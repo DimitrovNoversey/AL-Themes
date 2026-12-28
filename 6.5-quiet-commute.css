@@ -180,7 +180,7 @@ body {
     cursor: var(--cursor-default), auto !important;
 }
 
-* { scrollbar-width: none; }
+* { scrollbar-width: none !important; }   /* automail turns them back on */
 
 /* font everywhere, except icons and code */
 :where(*:not(code, pre, kbd, samp, pre *)) { font-family: var(--font) !important; }
@@ -777,7 +777,8 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
     color: rgb(var(--text-1));
 }
 
-.about > .content-wrap { scrollbar-width: none !important; padding-block: 24px 22px !important; }
+.about > .content-wrap { padding-block: 24px 22px !important; }
+.about > .content-wrap .markdown::after { content: none !important; }   /* automail adds 10px */
 /* bio */
 .about .markdown p:is(:empty, :has(> a:only-child:empty)) { display: none; }
 .about .markdown > :first-child { margin-top: 0 !important; }
@@ -1948,7 +1949,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 /* scrolling charts */
 .stats .stats-wrap section .horizontal-scroller {
     overflow-x: auto !important;
-    scrollbar-width: thin;
+    scrollbar-width: thin !important;
     scrollbar-color: rgba(var(--accent), 0.45) transparent;
 }
 
@@ -2038,7 +2039,8 @@ svg.pie-chart path { stroke: rgb(var(--surface-solid)); stroke-width: 1.5px; }
 
 /*------------------------ SOCIAL TAB ------------------------*/
 /* following / followers */
-.user-follow > .wrap {
+:is(.user-follow > .wrap, .user-follow.hohSocialContent) {
+    align-content: start;
     grid-template-columns: repeat(var(--social-cols), minmax(0, 1fr)) !important;
     grid-template-rows: none !important;
     gap: 14px !important;
@@ -2072,7 +2074,8 @@ svg.pie-chart path { stroke: rgb(var(--surface-solid)); stroke-width: 1.5px; }
     outline-color: rgb(var(--accent));
 }
 
-.user-follow .follow-card .name {
+.user-follow .follow-card.follow-card .avatar .name {
+    overflow-wrap: anywhere;
     position: absolute;
     inset: 0;
     height: auto !important;
@@ -2088,6 +2091,44 @@ svg.pie-chart path { stroke: rgb(var(--surface-solid)); stroke-width: 1.5px; }
 }
 
 .user-follow .follow-card .unfollow { z-index: 4; border-radius: 50% !important; }
+
+/* automail's list view: small avatar with the name next to it */
+.user-social.listView .user-follow > .wrap.wrap,
+.user-social.listView .user-follow.hohSocialContent.hohSocialContent {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)) !important;
+    gap: 8px !important;
+}
+.user-social.listView .user-follow.hohSocialContent.hohSocialContent[style*="none"] { display: none !important; }
+
+.user-social.listView .user-follow .follow-card.follow-card.follow-card {
+    margin: 0;
+    background: rgba(var(--surface-card)) !important;
+    border-radius: var(--radius-sm) !important;
+}
+
+.user-social.listView .user-follow .follow-card.follow-card .avatar {
+    position: static;                    /* lets the name fill the whole row */
+    width: 44px !important;
+    filter: none;
+    transform: none;
+    box-shadow: none;
+    outline: 0;
+}
+
+.user-social.listView .user-follow .follow-card.follow-card .avatar .name {
+    width: auto;
+    margin: 0 !important;
+    padding: 0 12px 0 56px !important;
+    align-items: center;
+    justify-content: flex-start;
+    font-size: 1.3rem !important;
+    text-align: left;
+    text-shadow: none;
+    background: none !important;
+}
+.user-social.listView .user-follow .follow-card.follow-card:hover .avatar .name { color: rgb(var(--accent)) !important; }
+.user-social.listView .user-follow .follow-card .unfollow { top: 10px; right: 10px; }
 
 /* forum comments */
 .user-comments > .wrap > .title {

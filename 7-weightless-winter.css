@@ -3,6 +3,7 @@
     Background: https://www.artstation.com/artwork/mqYqvd (found on wallhaven.cc/w/oxolz7).
     Character: Aya Oosawa, official art from "The Guy She Was Interested In
     Wasn't a Guy At All" (kinioto-anime.com), flipped and recoloured.
+    Bio banner: artwork by mmA1r (pixiv.net/en/users/39363802), recoloured.
     Credits: border-radius import by @pseudo, social import by @voidnyan,
     full-viewport banner idea by @voidnyan / @Anzu, user titles, widgets and
     entry dropdown ideas from @sekuji. Written by @DimitrovN.
@@ -12,15 +13,15 @@
 
 /*------------------------ IMPORTS (self-hosted in this repo) ------------------------*/
 /* pinned to a commit: update the hash after changing imports/ */
-@import url("https://cdn.jsdelivr.net/gh/DimitrovNoversey/AL-Themes@e01a999586a9aa7d6b9e38467aee99b9c34c1c3f/imports/mulish.css");
-@import url("https://cdn.jsdelivr.net/gh/DimitrovNoversey/AL-Themes@e01a999586a9aa7d6b9e38467aee99b9c34c1c3f/imports/border-radius-styling-1.0.6.css");
-@import url("https://cdn.jsdelivr.net/gh/DimitrovNoversey/AL-Themes@e01a999586a9aa7d6b9e38467aee99b9c34c1c3f/imports/social.css");
+@import url("https://cdn.jsdelivr.net/gh/DimitrovNoversey/AL-Themes@98e3f0f70e3761601106d350f5fc86fabf716ede/imports/mulish.css");
+@import url("https://cdn.jsdelivr.net/gh/DimitrovNoversey/AL-Themes@98e3f0f70e3761601106d350f5fc86fabf716ede/imports/border-radius-styling-1.0.6.css");
+@import url("https://cdn.jsdelivr.net/gh/DimitrovNoversey/AL-Themes@98e3f0f70e3761601106d350f5fc86fabf716ede/imports/social.css");
 
 /*------------------------ EDIT ME: IMAGES, WORDS, WIDGETS ------------------------*/
 :root {
     /* Images */
-    --bg-image: url("https://cdn.jsdelivr.net/gh/DimitrovNoversey/AL-Themes@main/images/7-weightless-winter/background.jpg");   /* fixed page background */
-    --avatar-image: url("https://cdn.jsdelivr.net/gh/DimitrovNoversey/AL-Themes@main/images/7-weightless-winter/aya.webp");     /* character sitting on the panel */
+    --bg-image: url("https://cdn.jsdelivr.net/gh/DimitrovNoversey/AL-Themes@main/assets/7-weightless-winter/background.jpg");   /* fixed page background */
+    --avatar-image: url("https://cdn.jsdelivr.net/gh/DimitrovNoversey/AL-Themes@main/assets/7-weightless-winter/aya.webp");     /* character sitting on the panel */
     --avatar-size: 500px;              /* width of the character, shrinks by itself on small windows */
     --name-x: 238.4px;                 /* half the width of the tabs: lines the name up with the first one */
     --name-size: 7.2rem;

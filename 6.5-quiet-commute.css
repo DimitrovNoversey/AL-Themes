@@ -9,9 +9,9 @@
 
 /*------------------------ IMPORTS (self-hosted in this repo) ------------------------*/
 /* pinned to a commit: update the hash after changing imports/ */
-@import url("https://cdn.jsdelivr.net/gh/DimitrovNoversey/AL-Themes@e01a999586a9aa7d6b9e38467aee99b9c34c1c3f/imports/mulish.css");
-@import url("https://cdn.jsdelivr.net/gh/DimitrovNoversey/AL-Themes@e01a999586a9aa7d6b9e38467aee99b9c34c1c3f/imports/border-radius-styling-1.0.6.css");
-@import url("https://cdn.jsdelivr.net/gh/DimitrovNoversey/AL-Themes@e01a999586a9aa7d6b9e38467aee99b9c34c1c3f/imports/social.css");
+@import url("https://cdn.jsdelivr.net/gh/DimitrovNoversey/AL-Themes@98e3f0f70e3761601106d350f5fc86fabf716ede/imports/mulish.css");
+@import url("https://cdn.jsdelivr.net/gh/DimitrovNoversey/AL-Themes@98e3f0f70e3761601106d350f5fc86fabf716ede/imports/border-radius-styling-1.0.6.css");
+@import url("https://cdn.jsdelivr.net/gh/DimitrovNoversey/AL-Themes@98e3f0f70e3761601106d350f5fc86fabf716ede/imports/social.css");
 
 /*------------------------ EDIT ME: IMAGES, WORDS, WIDGETS ------------------------*/
 :root {

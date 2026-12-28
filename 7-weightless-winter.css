@@ -1,4 +1,4 @@
-/*======================== THEME: LONG WAY HOME 7 ========================*/
+/*======================== THEME: WEIGHTLESS WINTER 7 ========================*/
 /*  Winter theme, built on 6.5-quiet-commute.
     Background: https://www.artstation.com/artwork/mqYqvd (found on wallhaven.cc/w/oxolz7).
     Character: Aya Oosawa, official art from "The Guy She Was Interested In
@@ -19,12 +19,9 @@
 /*------------------------ EDIT ME: IMAGES, WORDS, WIDGETS ------------------------*/
 :root {
     /* Images */
-    --bg-image: url("https://cdn.jsdelivr.net/gh/DimitrovNoversey/AL-Themes@main/images/7-background.jpg");   /* fixed page background */
-    --avatar-image: url("https://cdn.jsdelivr.net/gh/DimitrovNoversey/AL-Themes@main/images/7-aya.webp");     /* character sitting on the panel */
-    --avatar-w: 386px;
-    --avatar-h: 365px;
-    --avatar-x: -204px;                /* from the panel's left edge, negative hangs over it */
-    --avatar-drop: 105px;              /* how far the legs hang below the panel's top edge */
+    --bg-image: url("https://cdn.jsdelivr.net/gh/DimitrovNoversey/AL-Themes@main/images/7-weightless-winter/background.jpg");   /* fixed page background */
+    --avatar-image: url("https://cdn.jsdelivr.net/gh/DimitrovNoversey/AL-Themes@main/images/7-weightless-winter/aya.webp");     /* character sitting on the panel */
+    --avatar-size: 500px;              /* width of the character, shrinks by itself on small windows */
     --name-x: 238.4px;                 /* half the width of the tabs: lines the name up with the first one */
     --name-size: 7.2rem;
 
@@ -143,10 +140,11 @@
 
     --font: "Mulish", sans-serif;
 
-    /* Worked out from the values above */
-    --avatar-scale: 1;                 /* smaller on small windows, see the end of the file */
-    --avatar-left: max(var(--avatar-x) * var(--avatar-scale), min(8px, (var(--page-width) - 100vw) / 2 + 8px));   /* never off screen */
-    --hero-peek: calc(var(--avatar-drop) * var(--avatar-scale) + 8px);   /* part of the panel visible before scrolling */
+    /* Worked out from the values above; the fractions belong to this picture */
+    --avatar-w: clamp(310px, 50vw - var(--name-x) - 24px, var(--avatar-size));   /* never reaches the name */
+    --avatar-h: calc(var(--avatar-w) * 0.946);
+    --avatar-drop: calc(var(--avatar-w) * 0.272);   /* how far the legs hang below the panel's top edge */
+    --avatar-left: max(var(--avatar-w) * -0.5285, min(8px, (var(--page-width) - 100vw) / 2 + 8px));   /* sits on the corner, never off screen */
 }
 
 /*------------------------ ANILIST COLOUR HOOKS ------------------------*/
@@ -232,7 +230,7 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
 .header-wrap > .banner:not(.review-card > .banner) {
     position: relative;
     z-index: 3;                        /* legs go in front of the panel */
-    height: calc(100svh - var(--hero-peek)) !important;
+    height: calc(100svh - 46px) !important;   /* only the tabs show before scrolling, their marker stays just below */
     pointer-events: none;
     background-image: none !important;
     background-color: transparent !important;
@@ -245,7 +243,7 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
 /* name with status and buttons, lined up with the first tab */
 .banner > .container > .banner-content {
     display: grid;
-    grid-template-columns: max(50% - var(--name-x), var(--avatar-left) + var(--avatar-w) * var(--avatar-scale) + 8px) auto 1fr;
+    grid-template-columns: max(50% - var(--name-x), var(--avatar-left) + var(--avatar-w)) auto 1fr;
     grid-template-rows: 1fr auto;
     align-items: center;
     column-gap: 0;
@@ -256,13 +254,13 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
 .banner-content > .avatar {
     position: absolute;
     left: var(--avatar-left);
-    bottom: calc(var(--avatar-drop) * var(--avatar-scale) * -1);
+    bottom: calc(var(--avatar-drop) * -1);
     box-sizing: content-box;
     width: 0 !important;
     height: 0 !important;
     max-width: none !important;
     max-height: none !important;
-    padding: calc(var(--avatar-h) * var(--avatar-scale) / 2) calc(var(--avatar-w) * var(--avatar-scale) / 2) !important;
+    padding: calc(var(--avatar-h) / 2) calc(var(--avatar-w) / 2) !important;
     background: var(--avatar-image) bottom / contain no-repeat;
     border-radius: 0 !important;
     filter: drop-shadow(0 7px 7px rgba(8, 7, 16, 0.55));
@@ -696,7 +694,7 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
 .nav-wrap .nav > .link:hover { color: rgb(var(--text-1)) !important; }
 
 .nav-wrap .nav > .link:is(.router-link-exact-active, .router-link-active:not(:first-child)) {
-    color: rgb(var(--text-1)) !important;
+    color: rgb(var(--accent)) !important;
     font-weight: 700;
 }
 
@@ -2460,14 +2458,10 @@ body .v-modal.v-modal-leave { animation: lt-dim-out 0.2s ease forwards; }
     .overview > .section:last-child > .stats-wrap { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 1300px) {
-    :root { --avatar-scale: 0.8; }
-}
-
 /* phones: smaller, with the legs hidden behind the tabs */
 @media (max-width: 760px) {
-    :root { --avatar-scale: 0.45; --hero-peek: 60px; }
-    .banner-content > .avatar { clip-path: inset(-20px -20px calc(var(--avatar-drop) * var(--avatar-scale)) -20px); }
+    :root { --avatar-w: 185px; }
+    .banner-content > .avatar { clip-path: inset(-20px -20px var(--avatar-drop) -20px); }
     .name-wrapper > .name { padding: 0; font-size: 8vw; }
 }
 

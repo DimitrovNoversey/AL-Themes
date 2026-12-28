@@ -1423,7 +1423,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 
 .activity-edit :is(.activity-entry.preview, .reply.preview) .time { display: none !important; }
 .activity-edit :is(.activity-entry.preview, .reply.preview) .header { display: flex !important; align-items: center; margin-bottom: 6px; }
-.activity-edit .activity-entry.preview .header .avatar { width: 34px !important; height: 34px !important; border-radius: 50% !important; }
+.activity-edit .activity-entry.preview .header .avatar { width: 34px !important; height: 34px !important; border-radius: var(--radius-sm) !important; }
 .activity-edit .activity-entry.preview .header > .name { height: auto !important; }
 .activity-edit .activity-entry.preview .header > .name::after { margin-top: 1px; }
 .activity-edit .reply.preview .reply-markdown { padding-left: 40px !important; }
@@ -1517,7 +1517,11 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 }
 
 .activity-entry .text .avatar { width: 50px; height: 50px; background-position: top; }
-.reply .avatar { width: 34px; height: 34px; border-radius: 50% !important; background-position: top; }
+.reply .avatar { width: 34px; height: 34px; border-radius: var(--radius-sm) !important; background-position: top; }
+
+/* no box around opened spoilers */
+.markdown div.markdown-spoiler.spoiler-visible { padding: 0; }
+.markdown .markdown-spoiler.spoiler-visible.spoiler-visible > div { padding: 0; border: 0; }
 
 /*------------------------ ANIME / MANGA LISTS ------------------------*/
 .user .medialist:has(> .filters-wrap) { grid-template-columns: var(--list-side) minmax(0, 1fr); column-gap: 30px; }

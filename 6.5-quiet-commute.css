@@ -1600,6 +1600,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 .v-modal { z-index: calc(var(--cover-z) + 1) !important; }
 .el-dialog__wrapper, .el-message-box__wrapper { z-index: calc(var(--cover-z) + 2) !important; }
 .el-popper, .el-select-dropdown, .el-picker-panel, .el-dropdown-menu, .el-tooltip__popper { z-index: calc(var(--cover-z) + 3) !important; }
+body:has(> .v-modal) .activity-extras-dropdown { visibility: hidden !important; }   /* anilist never closes the post menu after edit or delete */
 
 .medialist:is(.list, .compact) .entry .cover .image { border-radius: 6px !important; }
 

@@ -1260,7 +1260,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 }
 
 .activity-replies > .reply:hover::before { background: rgb(var(--accent)); box-shadow: 0 0 0 3px rgb(var(--surface-solid)), 0 0 8px rgb(var(--accent)); }
-.activity-replies .reply-markdown { padding-left: 40px; margin-top: 6px; }
+.activity-replies .reply-markdown { margin-top: 10px; }
 .activity-replies .reply-markdown .markdown > :last-child { margin-bottom: 0 !important; }
 .activity-replies .reply-markdown .markdown > p:first-child { margin-top: 0 !important; }
 .activity-replies > .activity-edit { position: relative; overflow: visible !important; margin: 0 0 4px !important; border: 1px solid var(--line); }
@@ -1426,7 +1426,6 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 .activity-edit .activity-entry.preview .header .avatar { width: 34px !important; height: 34px !important; border-radius: var(--radius-sm) !important; }
 .activity-edit .activity-entry.preview .header > .name { height: auto !important; }
 .activity-edit .activity-entry.preview .header > .name::after { margin-top: 1px; }
-.activity-edit .reply.preview .reply-markdown { padding-left: 40px !important; }
 .activity-edit .activity-entry.preview :is(.wrap, .text) { margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; transform: none !important; }
 .activity-edit .activity-entry.preview > .wrap::after { display: none !important; }
 .activity-edit .preview :is(.markdown, .reply-markdown) { margin: 0 !important; padding: 0 !important; }

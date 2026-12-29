@@ -505,14 +505,13 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
     box-shadow: 0 0 0 2px rgb(var(--surface-solid));
 }
 
-/* automail redraws the badge as a canvas and forces its own box: keep ours, recolour the number */
+/* automail redraws the badge as a canvas and forces its own box: keep ours, make the number match */
 #nav .user .notification-dot:has(> .hohNotificationCake) {
     left: auto !important;
     width: 15px !important;
     height: 15px !important;
     margin: 0 !important;
     overflow: hidden;
-    isolation: isolate;
     background: rgb(var(--accent)) !important;
     border-radius: 50% !important;
 }
@@ -520,12 +519,12 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
     position: absolute;
     top: 50%;
     left: 50%;
-    width: 28px !important;
-    height: 28px !important;
+    width: 25px !important;
+    height: 25px !important;
     margin: 0 !important;
     transform: translate(-50%, -50%);
-    filter: grayscale(1) brightness(0.575) contrast(11) invert(1);   /* number black, the rest white */
-    mix-blend-mode: multiply;
+    /* keep only the number, bold and in the dark --surface-solid colour (16, 18, 17) */
+    filter: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'><filter id='n' color-interpolation-filters='sRGB'><feColorMatrix values='0 0 0 0 .063 0 0 0 0 .071 0 0 0 0 .067 1.43 1.43 1.43 0 -3.07'/><feGaussianBlur stdDeviation='.45'/><feComponentTransfer><feFuncA type='linear' slope='3'/></feComponentTransfer></filter></svg>#n");
 }
 
 /* menus */

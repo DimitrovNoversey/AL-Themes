@@ -229,19 +229,21 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
 
 .banner .shadow { display: none !important; }
 
-/* avatar on the left, name with status and buttons on its right */
+/* avatar on the left, name with all badges in a row under it on its right */
 .banner > .container > .banner-content {
-    display: grid;
-    grid-template-columns: auto auto 1fr;
-    grid-template-rows: 1fr auto;
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    column-gap: 14px;
+    row-gap: 12px;
+    padding: 0 0 34px calc(var(--avatar-w) + 47px);
 }
 
 .banner-content > .avatar {
-    grid-row: 1 / 3;
-    align-self: end;
-    margin-right: 33px;
+    position: absolute;
+    left: 0;
+    bottom: 0;
     box-sizing: content-box;
     width: 0 !important;
     height: 0 !important;
@@ -255,8 +257,7 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
 .name-wrapper { display: contents; }
 
 .name-wrapper > .name {
-    grid-column: 2 / 4;
-    align-self: end;
+    flex: 0 0 100%;                    /* badges start on the next line */
     margin: 0;
     padding: 0;
     filter: none !important;
@@ -269,34 +270,37 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7), 0 0 14px rgba(0, 0, 0, 0.45), 0 4px 32px rgba(0, 0, 0, 0.55);
 }
 
-.name-wrapper::after {
-    content: var(--status-text);
-    grid-column: 2;
-    justify-self: start;
-    margin: 12px 0 34px;
-    padding: 4px 12px;
-    border-radius: 999px;
-    background: rgba(var(--surface-bar));
+.banner-content .actions { display: contents; }
+
+.name-wrapper::after,
+.banner-content.banner-content :is(.mod-badge-wrap, .nav-btn) {
+    position: static;
+    box-sizing: border-box;
+    height: 26px;
+    margin: 0 8px 0 0;
+    padding: 0 12px;
+    border-radius: 999px !important;
     border: 1px solid var(--line-bar);
+    background: rgba(var(--surface-bar)) !important;
     backdrop-filter: blur(var(--blur));
+    animation: none !important;
     font-size: 1.4rem;
     font-weight: 700;
+    line-height: 24px;
+    text-transform: lowercase;
+    white-space: nowrap;
     color: color-mix(in srgb, rgb(var(--accent)) 55%, rgb(var(--text-1)));
 }
+.name-wrapper::after { content: var(--status-text); }
+.banner-content .mod-badge { height: 24px; font-size: inherit; }
 
-.banner-content .actions {
-    grid-column: 3;
-    display: flex;
-    gap: 8px;
-    margin: 12px 0 34px;
-    padding: 0;
+/* the follow button stands out a little, it can be clicked */
+.banner-content.banner-content .nav-btn:not(.donator-badge) {
+    background: rgba(var(--accent), 0.3) !important;
+    border-color: rgba(var(--accent), 0.5);
+    color: rgb(var(--text-1));
 }
-
-.banner-content :is(.follower-badge, .nav-btn, .donator-badge:not(.rainbow)) {
-    animation: none !important;
-    background: rgba(var(--accent), 0.18) !important;
-    border: 1px solid rgba(var(--accent), 0.35);
-}
+.banner-content.banner-content .nav-btn:not(.donator-badge):hover { background: rgba(var(--accent), 0.45) !important; }
 
 /* page loading bar */
 .progress[style*="width"]:empty {
@@ -2537,4 +2541,5 @@ body .v-modal.v-modal-leave { animation: lt-dim-out 0.2s ease forwards; }
     .user .overview.overview { grid-template-columns: 1fr !important; }
     .overview > .section:last-child > .stats-wrap { grid-template-columns: 1fr; }
     .banner-content > .avatar { padding: calc(var(--avatar-h) / 3) calc(var(--avatar-w) / 3) !important; }
+    .banner > .container > .banner-content { padding-left: calc(var(--avatar-w) * 2 / 3 + 47px); }
 }

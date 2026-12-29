@@ -501,6 +501,29 @@ input[type="text"], textarea { cursor: var(--cursor-text), text !important; }
     box-shadow: 0 0 0 2px rgb(var(--surface-solid));
 }
 
+/* automail redraws the badge as a canvas and forces its own box: keep ours, recolour the number */
+#nav .user .notification-dot:has(> .hohNotificationCake) {
+    left: auto !important;
+    width: 15px !important;
+    height: 15px !important;
+    margin: 0 !important;
+    overflow: hidden;
+    isolation: isolate;
+    background: rgb(var(--accent)) !important;
+    border-radius: 50% !important;
+}
+#nav .hohNotificationCake {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 28px !important;
+    height: 28px !important;
+    margin: 0 !important;
+    transform: translate(-50%, -50%);
+    filter: grayscale(1) brightness(0.575) contrast(11) invert(1);   /* number black, the rest white */
+    mix-blend-mode: multiply;
+}
+
 /* menus */
 #nav .dropdown {
     top: calc(100% + 14px);
@@ -1311,6 +1334,7 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 
 /* doubled class names: beats automail's own version of these buttons */
 .activity-feed-wrap.activity-feed-wrap > .section-header.section-header .el-dropdown-menu {
+    z-index: auto !important;           /* stay behind pop-ups, unlike real dropdowns */
     display: flex !important;
     position: static !important;
     flex-wrap: wrap;
@@ -1494,6 +1518,10 @@ body:has(.content > .overview, .favourites .favourites) .tooltip .content:has(.c
 
 .header > .name:is([href="/user/DimitrovN/"], [href="/user/DimitrovNo2/"])::after { content: var(--title-main); color: rgb(185, 110, 110); }
 .header > .name[href="/user/CukieMunster/"]::after { content: var(--title-alt); color: rgb(110, 160, 185); }
+
+/* main post: bigger name and title than the replies */
+.activity-entry:not(.preview) > .wrap > .text > .header > .name { font-size: 1.7rem; }
+.activity-entry:not(.preview) > .wrap > .text > .header > .name::after { font-size: 1.35rem; }
 
 /* friends: add a line to give someone the side character title */
 .header > .name:is(
